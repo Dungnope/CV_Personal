@@ -4,10 +4,13 @@
     padding: 18px 8px 8px 8px;
     font-family: "Inter Tight", monospace, sans-serif;
     font-size: 1em;
-    margin: 20px;
     display: flex;
     flex-direction: column;
     row-gap: 12px;
+    flex: 1 1 30%;
+    height: fit-content;
+    background-color: white;
+    max-width: fit-content;
 
     & label {
         & span{
@@ -24,11 +27,12 @@
     
     .Form__name{
         display: flex;
-        flex-wrap: wrap;
+        justify-content: space-around;
         align-items: center;
-        gap: 16px;
+        gap: 12px;
+
         & label {
-            display: block;
+            width: 100%;
             & input{
             width: 100%;
             }

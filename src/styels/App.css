@@ -7,8 +7,12 @@
 }
 
 
-.flex_layout{
+.main__container{
     display: flex;
-    gap: 20%
+    padding: 16px;
+    gap: 20px;
+    background-color: rgb(36, 48, 63);
+    margin: 0 auto;
+    width: min(100%, 1440px);
 }
 
