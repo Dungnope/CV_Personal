@@ -1,23 +1,25 @@
 import { useEffect, useState } from 'react'
-import Form from './components/Form.jsx'
+import FormHeader from './components/Form.jsx'
 import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
 
 function App() {
-  const [firstname, changeFirstName] = useState("");
+  const [firstName, changeFirstName] = useState("");
   const [lastName, changeLastName] = useState("");
   const [email, changeEmail] = useState("");
   const [phone, changePhoneNumber] = useState("");
+  const [address, changeAddress] = useState("");
 
   return (
     <div className='main__container'>
-      <Form 
+      <FormHeader 
         changeFirstName={changeFirstName} 
         changeLastName={changeLastName}
         changeEmail={changeEmail}
         changePhoneNumber={changePhoneNumber}
-        />
-      <PreviewCV headerSection={[firstname, lastName, email, phone]}/>
+        changeAddress={changeAddress}
+      />
+      <PreviewCV headerSection={{firstName, lastName, email, phone, address}}/>
     </div>
   )
 

@@ -39,15 +39,17 @@
         }
     }
 
-    .Form__email{
+    .form--common{
         & label input{
             width: 100%;
         }
     }
+
+    .Form__email{
+
+    }
     .Form__phone{
-        & label input{
-            width: 100%;
-        }
+
     }
 
     .Form__Btn--submit{

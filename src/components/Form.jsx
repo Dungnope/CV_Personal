@@ -1,10 +1,8 @@
 import { useState } from "react";
 import '../styels/Form.css'
 
-const Form = (props) => {
-
-    const {changeFirstName, changeLastName, changeEmail, changePhoneNumber} = props;
-
+const FormHeader = (props) => {
+    const {changeFirstName, changeLastName, changeEmail, changePhoneNumber, changeAddress} = props;
     const changeData = (data, fn) => {
         fn(data);
     }
@@ -29,24 +27,56 @@ const Form = (props) => {
                     </label>
                 </section>
                             
-                <section className="Form__email">
+                <section className="form--common Form__email">
                     <label htmlFor="emailForm">
                         <span>Email:</span>
-                        <input id="emailForm" type="email" placeholder="Phone"onChange={(e) => changeData(e.target.value, changeEmail)}/>
+                        <input id="emailForm" type="email" placeholder="Phone" onChange={(e) => changeData(e.target.value, changeEmail)}/>
                     </label>
                 </section>
 
-                <section className="Form__phone">
+                <section className="form--common Form__phone">
                     <label htmlFor="phoneForm">
                         <span>Contact Number:</span>
                         <input type="tel" id="phoneForm" placeholder="Name"onChange={(e) => changeData(e.target.value, changePhoneNumber)}/>
                     </label>
-                </section>           
+                </section>
+
+                <section className="form--common Form__address">
+                    <label htmlFor="addressForm">
+                        <span>Address:</span>
+                        <input type="tel" id="addressForm" placeholder="Name"onChange={(e) => changeData(e.target.value, changeAddress)}/>
+                    </label>
+                </section>   
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
-
         </>
     )
 }
 
-export default Form;
+const FormBody = (props) => {
+    const {titleSection, content} = props;
+    const changeData = (data, fn) => {
+        fn(data);
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+    }
+
+    return(
+        <>
+            <form onSubmit={(e) => handleSubmit(e)} className="Form">
+                <p>{titleSection}</p>
+                <section className="form--common Form__email">
+                    <label htmlFor="emailForm">
+                        <span>Email:</span>
+                        <input id="emailForm" type="email" placeholder="Phone"/>
+                    </label>
+                </section>
+                <button className="Form__Btn--submit" type="submit">Submit data</button>
+            </form>
+        </>
+    )
+}
+
+export default FormHeader;
