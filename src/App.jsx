@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import FormHeader from './components/Form.jsx'
+import {FormHeader, FormBody} from './components/Form.jsx'
 import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
 
@@ -12,13 +12,16 @@ function App() {
 
   return (
     <div className='main__container'>
-      <FormHeader 
-        changeFirstName={changeFirstName} 
-        changeLastName={changeLastName}
-        changeEmail={changeEmail}
-        changePhoneNumber={changePhoneNumber}
-        changeAddress={changeAddress}
-      />
+      <div className='form__container'>
+        <FormHeader 
+          changeFirstName={changeFirstName} 
+          changeLastName={changeLastName}
+          changeEmail={changeEmail}
+          changePhoneNumber={changePhoneNumber}
+          changeAddress={changeAddress}
+        />
+        <FormBody titleSection = {"Work Experience"}/>
+      </div>
       <PreviewCV headerSection={{firstName, lastName, email, phone, address}}/>
     </div>
   )

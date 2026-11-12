@@ -1,14 +1,23 @@
 import { useEffect } from 'react';
 import '../styels/PreviewCV.css'
 
+const Info = (props) => {
+    if(props.data !== ""){
+        return (
+            <li>{props.data}</li>
+        )
+    }
+    return null;
+}
+
 const HeaderPersonalInfo = ({firstName, lastName, address, email, phone}) => {
     return (
         <section className="preview__CV__header">
             <div className="preview__CV__header--name">{firstName + " " + lastName}</div>
             <ul className="preview__CV__header--info">
-                <li>{address}</li>
-                <li>{email}</li>
-                <li>{phone}</li>
+                <Info data={email}/>
+                <Info data={phone}/>
+                <Info data={address}/>
             </ul>
         </section>
     )

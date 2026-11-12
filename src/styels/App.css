@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root{
+    --text-color: #000;
+    --background-color: #fff;
+}
+
 *{
     padding: 0;
     margin: 0;
@@ -14,5 +19,12 @@
     background-color: rgb(36, 48, 63);
     margin: 0 auto;
     width: min(100%, 1440px);
+
+    .form__container{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1 1 40%;
+    }
 }
 
