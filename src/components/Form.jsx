@@ -1,13 +1,11 @@
 import { useState } from "react";
 import '../styels/Form.css'
-import { FormInput } from "./Form_utilities/FormInput";
 import { FormList } from "./Form_utilities/FormList";
+import { changeData } from "../utilities";
+import { FormInput } from "./Form_utilities/FormInput";
 
 const FormHeader = (props) => {
     const {changeFirstName, changeLastName, changeEmail, changePhoneNumber, changeAddress} = props;
-    const changeData = (data, fn) => {
-        fn(data);
-    }
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -55,11 +53,19 @@ const FormHeader = (props) => {
     )
 }
 
-const FormBody = (props) => {
-    const {titleSection, content} = props;
-    const changeData = (data, fn) => {
-        fn(data);
+class workingExperience{
+    constructor(title, institution, date){
+        this.title = title;
+        this.institution = institution;
+        this.date = date;
+        this.id = Math.floor(Math.random() * Date.now()).toString(16);
     }
+}
+
+    
+
+const FormBody = (props) => {
+    const {titleSection, content, modifierList} = props;
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -69,12 +75,12 @@ const FormBody = (props) => {
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
                 <p className="Form__identical--titleHeading">{titleSection}</p>
-                
-                <FormInput inputLabel={"Title"} type={"text"}/>
-                <FormInput inputLabel={"Company"} type={"text"}/>
-                <FormInput inputLabel={"Date"} type={"date"}/>
-                <FormList />
-
+                    <FormList dataList = {content}>
+                        <FormInput inputLabel={"Title"} modifierList={modifierList} content={content} type={"text"}/>
+                        <FormInput inputLabel={"Institution"} modifierList={modifierList} content={content} type={"text"}/>
+                        <FormInput inputLabel={"Institution"} modifierList={modifierList} content={content} type={"date"}/>
+                    </FormList>
+                <button className="Form__add--item" onClick={() => modifierList([...content, new workingExperience("", "", {from:"", to: ""})])}>+</button>
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>

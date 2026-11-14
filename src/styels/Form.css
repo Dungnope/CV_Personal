@@ -85,17 +85,47 @@
         text-decoration: underline;
     }
 
+    .Form__identical--info{
+        outline: 4px solid var(--primary-color);
+        border-radius: 4px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        row-gap: 12px;
+    }
+
     .FormList{
-        outline: 2px solid var(--text-color);
-        padding: 2px 8px;
+        outline: 1px solid var(--text-color);
+        padding: 4px 12px;
         border-radius: 2px;
+        max-height: 160px;
+        overflow: scroll;
+        scrollbar-color: #b3b3b3 #1d1a1a;
+        scrollbar-width: 0.5px;
+
+        .FormList__heading{
+            margin-bottom: 12px;
+        }
 
         & li{
             list-style: none;
             max-width: 520px;
             word-wrap: break-word;
-            max-height: 40px;
-            overflow: hidden;
+        }
+
+        .FormList__detail_content{
+            display: block;
+            resize: none;
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            height: 100px;
+            border: 1px solid var(--text-color);
+            margin-bottom: 12px;
+            &:focus, &:hover{
+                outline: 2px solid var(--text-color);
+            }
         }
     }
 

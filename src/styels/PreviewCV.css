@@ -1,9 +1,9 @@
 .preview__CV{
-    flex: 1 1 60%;
+    flex: 1 1 70%;
     background-color: rgba(155, 152, 152, 0.712);
     width: 100%;
     height: 100%;
-    padding: 16px;
+    padding: 16px 20px;
     font-size: 14pt;
 
     .preview__CV--content{

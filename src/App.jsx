@@ -4,11 +4,16 @@ import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
 
 function App() {
+  // heading form
   const [firstName, changeFirstName] = useState("");
   const [lastName, changeLastName] = useState("");
   const [email, changeEmail] = useState("");
   const [phone, changePhoneNumber] = useState("");
   const [address, changeAddress] = useState("");
+
+  // body form
+  const [data, modifierList] = useState([]);
+  console.log("first:", data);
 
   return (
     <div className='main__container'>
@@ -20,7 +25,8 @@ function App() {
           changePhoneNumber={changePhoneNumber}
           changeAddress={changeAddress}
         />
-        <FormBody titleSection = {"Work Experience"}/>
+
+        <FormBody titleSection = {"Work Experience"} content = {data} modifierList = {modifierList}/>
       </div>
       <PreviewCV headerSection={{firstName, lastName, email, phone, address}}/>
     </div>
