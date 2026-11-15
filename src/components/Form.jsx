@@ -62,34 +62,28 @@ class workingExperience{
     }
 }
 
-    
-
 const FormBody = ({titleSection, content, modifierList}) => {
-    const [otherContent, changeContent] = useState([
-        new workingExperience("", "", {from:"", to: ""})
-    ]);
-
-    console.log(otherContent);
 
     const handleSubmit = (e) => {
         e.preventDefault();
     }
+    console.log(content);
 
     return(
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
                 <p className="Form__identical--titleHeading">{titleSection}</p>
-                    <FormList dataList = {otherContent} nameOfClass={"Form__identical--info"}>
-                        <FormInput inputLabel={"Title"} modifierList={changeContent} content={otherContent} type={"text"}/>
-                        <FormInput inputLabel={"Institution"} modifierList={changeContent} content={otherContent} type={"text"}/>
-                        <FormInput inputLabel={""} modifierList={changeContent} content={otherContent} type={"date"}/>
+                    <FormList dataList = {content} nameOfClass={"Form__identical--info"}>
+                        <FormInput inputLabel={"Title"} modifierList={modifierList} content={content} type={"text"}/>
+                        <FormInput inputLabel={"Institution"} modifierList={modifierList} content={content} type={"text"}/>
+                        <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"}/>
                     </FormList>
                 {/* modifierList add new blank form */}
-                <button className="Form__add--item" onClick={() => changeContent([...otherContent, new workingExperience("", "", {from:"", to: ""})])}>+</button>
+                <button className="Form__add--item" onClick={() => modifierList([...content, new workingExperience("", "", {from:"", to: ""})])}>+</button>
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>
     )
 }
 
-export { FormHeader, FormBody}
+export {FormHeader, FormBody}

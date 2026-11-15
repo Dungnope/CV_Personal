@@ -13,13 +13,9 @@ function App() {
   const [address, changeAddress] = useState("");
 
   // body form
+  const [workingExperience, modifierWorking] = useState([]);
+  const [Education, modifierEducation] = useState([]);
 
-  //test use array for all sub form
-  const [fullData, modifierFull] = useState([
-
-  ]);
-
-  console.log(fullData);
   return (
     <>
       <div className='main__container'>
@@ -32,12 +28,8 @@ function App() {
             changeAddress={changeAddress}
           />
 
-        <FormList dataList={fullData} nameOfClass={"Form-box"}>
-          <FormBody titleSection={"Title"} content={fullData} modifierList={modifierFull}/>
-        </FormList>
-        <button className="Form__add--item" onClick={() =>
-          modifierFull([...fullData, {id:Math.floor(Math.random() * Date.now()).toString(16)}])
-        }>+</button>
+          <FormBody titleSection={"Experience"} content={workingExperience} modifierList={modifierWorking}/>
+          <FormBody titleSection={"Education"} content={Education} modifierList={modifierEducation}/>
         </div>
         <PreviewCV headerSection={{firstName, lastName, email, phone, address}}/>
       </div>

@@ -4,12 +4,11 @@ const FormList = ({children, dataList, nameOfClass}) => {
         <>
             {/* use child to add component inside component */}
             {dataList.map((item, idx) => {
-                    {    return (
-                            <div key={item.id} className={nameOfClass} id={item.id}>
-                                {children}
-                            </div>
-                        )
-                    }
+                return (
+                    <div key={item.id} className={nameOfClass} id={item.id}>
+                        {children}
+                    </div>
+                    )
                 })
             }
         </>
