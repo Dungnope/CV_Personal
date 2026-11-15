@@ -147,3 +147,21 @@
         }
     }
 }
+
+.Form__add--item{
+    padding: 12px 8px;
+    border-radius: 4px;
+    width: 100%;
+    font-size: 1em;
+    font-weight: 500;
+    border: none;
+    background-color: var(--text-color);
+    color: var(--background-color);
+    transition: 0.2s ease-in ;
+    &:hover{
+        cursor: pointer;
+        background-color: var(--background-color);
+        outline: 1px solid var(--text-color);
+        color: var(--text-color);
+    }
+}

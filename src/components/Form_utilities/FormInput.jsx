@@ -1,4 +1,5 @@
 const FormInput = ({inputLabel, type, content, modifierList}) => {
+    
     const takeID = (e) => {
         let ID = e.currentTarget;
         while(ID.id === undefined || ID.id === ""){
@@ -18,6 +19,7 @@ const FormInput = ({inputLabel, type, content, modifierList}) => {
                     <span>From</span>
                     <input type="date" onChange={(e) => {
                         let ID = takeID(e);
+                        {/* modifierList change input data */}
                         modifierList(content.map(item => {
                             if(item.id === ID){
                                 return {...item, date: {...item.date, from: e.currentTarget.value}}

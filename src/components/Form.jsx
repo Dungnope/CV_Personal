@@ -64,8 +64,12 @@ class workingExperience{
 
     
 
-const FormBody = (props) => {
-    const {titleSection, content, modifierList} = props;
+const FormBody = ({titleSection, content, modifierList}) => {
+    const [otherContent, changeContent] = useState([
+        new workingExperience("", "", {from:"", to: ""})
+    ]);
+
+    console.log(otherContent);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -75,12 +79,13 @@ const FormBody = (props) => {
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
                 <p className="Form__identical--titleHeading">{titleSection}</p>
-                    <FormList dataList = {content}>
-                        <FormInput inputLabel={"Title"} modifierList={modifierList} content={content} type={"text"}/>
-                        <FormInput inputLabel={"Institution"} modifierList={modifierList} content={content} type={"text"}/>
-                        <FormInput inputLabel={"Institution"} modifierList={modifierList} content={content} type={"date"}/>
+                    <FormList dataList = {otherContent} nameOfClass={"Form__identical--info"}>
+                        <FormInput inputLabel={"Title"} modifierList={changeContent} content={otherContent} type={"text"}/>
+                        <FormInput inputLabel={"Institution"} modifierList={changeContent} content={otherContent} type={"text"}/>
+                        <FormInput inputLabel={""} modifierList={changeContent} content={otherContent} type={"date"}/>
                     </FormList>
-                <button className="Form__add--item" onClick={() => modifierList([...content, new workingExperience("", "", {from:"", to: ""})])}>+</button>
+                {/* modifierList add new blank form */}
+                <button className="Form__add--item" onClick={() => changeContent([...otherContent, new workingExperience("", "", {from:"", to: ""})])}>+</button>
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>
