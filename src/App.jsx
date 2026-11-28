@@ -15,7 +15,7 @@ function App() {
   // body form
   const [workingExperience, modifierWorking] = useState([]);
   const [Education, modifierEducation] = useState([]);
-
+  // console.log(workingExperience);
   return (
     <>
       <div className='main__container'>
@@ -28,8 +28,18 @@ function App() {
             changeAddress={changeAddress}
           />
 
-          <FormBody titleSection={"Experience"} content={workingExperience} modifierList={modifierWorking}/>
-          <FormBody titleSection={"Education"} content={Education} modifierList={modifierEducation}/>
+          <FormBody 
+            titleSection={"Experience"} 
+            content={workingExperience} modifierList={modifierWorking} 
+            inputLabel={["Title", "Company", "Responsibilities"]} //keep label in this order
+          />
+          
+          <FormBody 
+            titleSection={"Education"} 
+            content={Education} 
+            modifierList={modifierEducation} 
+            inputLabel={["Institution", "Major", "Researches"]} //keep label in this order
+          />
         </div>
         <PreviewCV headerSection={{firstName, lastName, email, phone, address}}/>
       </div>

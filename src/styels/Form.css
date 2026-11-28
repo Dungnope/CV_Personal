@@ -32,16 +32,16 @@
     .Form__Btn--submit{
         width: fit-content;
         padding: 13px;
-        border: 1px solid black;
+        border: 1px solid var(--text-color);
         border-radius: 8px;
-        background-color: black;
-        color: white;
+        background-color: var(--text-color);
+        color: var(--background-color);
         margin-top: 16px;
         cursor: pointer;
 
         &:hover{
             background-color: transparent;
-            color: black;
+            color: var(--text-color);
             transition: ease-in-out 0.25s ;
         }
     }
@@ -79,7 +79,6 @@
 
 }
 
-
 .Form__identical{
     .Form__identical--titleHeading{
         text-decoration: underline;
@@ -92,6 +91,22 @@
         display: flex;
         flex-direction: column;
         row-gap: 12px;
+    }
+
+    
+    & .FormList__detail_content{
+        display: block;
+        resize: none;
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 1.2em;
+        height: 100px;
+        border: 1px solid var(--text-color);
+        margin-bottom: 12px;
+        &:focus, &:hover{
+            outline: 2px solid var(--text-color);
+        }
     }
 
     .FormList{
@@ -113,39 +128,8 @@
             word-wrap: break-word;
         }
 
-        .FormList__detail_content{
-            display: block;
-            resize: none;
-            width: 100%;
-            padding: 8px;
-            border-radius: 8px;
-            font-size: 1.2em;
-            height: 100px;
-            border: 1px solid var(--text-color);
-            margin-bottom: 12px;
-            &:focus, &:hover{
-                outline: 2px solid var(--text-color);
-            }
-        }
     }
 
-    .Form__add--item{
-        padding: 12px 8px;
-        border-radius: 4px;
-        width: 100%;
-        font-size: 1em;
-        font-weight: 500;
-        border: none;
-        background-color: var(--text-color);
-        color: var(--background-color);
-        transition: 0.2s ease-in ;
-        &:hover{
-            cursor: pointer;
-            background-color: var(--background-color);
-            outline: 1px solid var(--text-color);
-            color: var(--text-color);
-        }
-    }
 }
 
 .Form__add--item{

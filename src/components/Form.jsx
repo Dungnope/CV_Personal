@@ -53,33 +53,26 @@ const FormHeader = (props) => {
     )
 }
 
-class workingExperience{
-    constructor(title, institution, date){
-        this.title = title;
-        this.institution = institution;
-        this.date = date;
-        this.id = Math.floor(Math.random() * Date.now()).toString(16);
-    }
-}
-
-const FormBody = ({titleSection, content, modifierList}) => {
-
+const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
     }
-    console.log(content);
 
     return(
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
                 <p className="Form__identical--titleHeading">{titleSection}</p>
-                    <FormList dataList = {content} nameOfClass={"Form__identical--info"}>
-                        <FormInput inputLabel={"Title"} modifierList={modifierList} content={content} type={"text"}/>
-                        <FormInput inputLabel={"Institution"} modifierList={modifierList} content={content} type={"text"}/>
-                        <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"}/>
-                    </FormList>
+                <FormList dataList = {content} nameOfClass={"Form__identical--info"}>
+                    <FormInput inputLabel={inputLabel[0]} modifierList={modifierList} content={content} type={"text"}/>
+                    <FormInput inputLabel={inputLabel[1]} modifierList={modifierList} content={content} type={"text"}/>
+                    <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"}/>
+                    <FormInput inputLabel={inputLabel[2]} modifierList={modifierList} content={content} type={"textList"}/>
+                </FormList>
                 {/* modifierList add new blank form */}
-                <button className="Form__add--item" onClick={() => modifierList([...content, new workingExperience("", "", {from:"", to: ""})])}>+</button>
+                <button className="Form__add--item" 
+                onClick={
+                    () => modifierList([...content,
+                    {title:"", institution:"", date:{from:"", to: ""}, highlights: [], id: Math.floor(Math.random() * Date.now()).toString(16)}])}>+</button>
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>

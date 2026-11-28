@@ -44,7 +44,7 @@ const FormInput = ({inputLabel, type, content, modifierList}) => {
         </>
         )
     }
-    else
+    else if(type === "text")
     {
         return(
             <>
@@ -63,6 +63,24 @@ const FormInput = ({inputLabel, type, content, modifierList}) => {
                     </label>
                 </section>
             </>
+        )
+    }
+    else if (type === "textList"){
+        return (
+            <div className="form--common">
+                <p style={{margin: `0 8px 6px 0`, textDecoration: `none`}}>{inputLabel}</p>
+                <textarea className="FormList__detail_content" onChange={(e) => {
+                    let ID = takeID(e);
+                    modifierList(content.map(item => {
+                        if(item.id === ID){
+                            let temp = e.currentTarget.value.split("\n"); //split to array for highlights
+                            console.log(item.highlights);
+                            return {...item, highlights: temp};
+                        }
+                        else return item;
+                    }))
+                }}></textarea>
+            </div>
         )
     }
 }
