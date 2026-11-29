@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const FormInput = ({inputLabel, type, content, modifierList, transferTo}) => {
     
     const takeID = (e) => {

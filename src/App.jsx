@@ -11,11 +11,12 @@ function App() {
   const [email, changeEmail] = useState("");
   const [phone, changePhoneNumber] = useState("");
   const [address, changeAddress] = useState("");
+  const [description, changeDescription] = useState("");
 
   // body form
   const [workingExperience, modifierWorking] = useState([]);
   const [Education, modifierEducation] = useState([]);
-  // console.log(workingExperience);
+
   return (
     <>
       <div className='main__container'>
@@ -26,6 +27,7 @@ function App() {
             changeEmail={changeEmail}
             changePhoneNumber={changePhoneNumber}
             changeAddress={changeAddress}
+            changeDescription={changeDescription}
           />
 
           <FormBody 
@@ -41,7 +43,7 @@ function App() {
             inputLabel={["Institution", "Major", "Researches"]} //keep label in this order
           />
         </div>
-        <PreviewCV headerSection={{firstName, lastName, email, phone, address}} bodySection = {{workingExperience, Education}}/>
+        <PreviewCV headerSection={{firstName, lastName, email, phone, address, description}} bodySection = {{workingExperience, Education}}/>
       </div>
     </>
     

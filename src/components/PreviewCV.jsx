@@ -1,24 +1,49 @@
 import { useEffect } from 'react';
 import '../styels/PreviewCV.css'
+import { Mail, MapPinHouse, Phone } from 'lucide-react';
 
 const Info = (props) => {
     if(props.data !== ""){
         return (
-            <li>{props.data}</li>
+            <>
+                <li>{props.data}</li>
+            </>
         )
     }
     return null;
 }
 
-const HeaderPersonalInfo = ({firstName, lastName, address, email, phone}) => {
+const HeaderPersonalInfo = ({firstName, lastName, email, phone, address, description}) => {
     return (
         <section className="preview__CV_header">
             <div className="preview__CV__header--name">{firstName + " " + lastName}</div>
             <ul className="preview__CV__header--info">
-                <Info data={email}/>
-                <Info data={phone}/>
-                <Info data={address}/>
+                {   email ?
+                    <div className='preview_logo_data'>
+                        <Mail size={20}/>
+                        <Info data={email}/>
+                    </div> : null
+                }
+
+                {
+                    phone ?
+                    <div className='preview_logo_data'>
+                        <Phone size={20}/>
+                        <Info data={phone}/>
+                    </div> : null
+                }
+
+                {
+                    address ?
+                    <div className='preview_logo_data'>
+                        <MapPinHouse />
+                        <Info data={address}/>
+                    </div> : null
+                }
             </ul>
+            <p className="preview__CV__header--desc">
+                {description}
+            </p>
         </section>
     )
 }
@@ -32,7 +57,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                     datablock.map(data => {
                         return (
                             <>
-                                <p className="preview__CV_body--jobTitle">{data.title}</p>
+                                <p key = {crypto.randomUUID()} className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>
                                     {data.date.from === "" 
@@ -45,7 +70,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                                     {
                                         data.highlights.map(highlight => {
                                             return (
-                                                highlight !== "" ? <li>{highlight}</li> : null
+                                                highlight !== "" ? <li key={crypto.randomUUID()}>{highlight}</li> : null
                                             )
                                         })
                                     }
@@ -55,12 +80,12 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                     })
                 }
             </div>
-        </section>
+        </section> 
     )
 }
 
 const PreviewCV = (props) => {
-    const {firstName, lastName, email, address, phone} = props.headerSection;
+    const {firstName, lastName, email, address, phone, description} = props.headerSection;
     const {workingExperience, Education} = props.bodySection;
     return (
         <div className="preview__CV">
@@ -71,6 +96,7 @@ const PreviewCV = (props) => {
                     email={email}
                     address={address}
                     phone={phone}
+                    description={description}
                 />
                 <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
                 <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>

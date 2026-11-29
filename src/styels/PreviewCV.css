@@ -16,6 +16,43 @@
         box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px 1px, rgba(0, 0, 0, 0.3) 0px 1px 3px 2px;
     }
 
+    .preview__CV_header{
+
+    }
+    .preview__CV__header--name{
+        font-size: var(--font-name);
+        font-weight: var(--weight-semibold);
+        letter-spacing: 8px;
+        margin-bottom: 16px;
+    }
+
+    .preview__CV__header--info{
+        & li{
+            list-style-type: none;
+            position: relative;
+        }
+
+        & span{
+            font-size: var(--font-bullet);
+            line-height: 2px;
+        }
+
+        border-top: 2px solid var(--horizontal-line);
+        display: inline-flex;
+        justify-content: flex-start;
+        align-items: center;
+        column-gap: 16px;
+        font-size: var(--font-bullet);
+        font-weight: var(--weight-medium);
+        padding-top: 16px;
+    }
+
+    .preview__CV__header--desc{
+        padding-left: 1cm;
+        text-align: justify;
+        margin: 32px 0 16px 0;
+    }
+
     .preview__CV_body{
         padding-top: 16px;
         border-top: 2px solid var(--horizontal-line);
@@ -61,4 +98,11 @@
             }
         }
     }
+}
+
+/* Utilities for Preview */
+.preview_logo_data{
+    display: flex;
+    align-items: center;
+    column-gap: 4px;
 }

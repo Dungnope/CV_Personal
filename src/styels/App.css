@@ -13,7 +13,7 @@
     --weight-semibold: 700;
     --weight-bold: 750;
 
-    --font-name: 18pt;
+    --font-name: 26pt;
     --font-section-heading: 14pt;
 
     --font-job-title: 12pt;
@@ -61,7 +61,7 @@
 
         /* Handle */
         &::-webkit-scrollbar-thumb {
-          background: var(--secondary-color);
+          background: var(--text-color);
         }
 
         /* Handle on hover */

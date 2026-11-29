@@ -5,7 +5,7 @@ import { changeData } from "../utilities";
 import { FormInput } from "./Form_utilities/FormInput";
 
 const FormHeader = (props) => {
-    const {changeFirstName, changeLastName, changeEmail, changePhoneNumber, changeAddress} = props;
+    const {changeFirstName, changeLastName, changeEmail, changePhoneNumber, changeAddress, changeDescription} = props;
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -30,23 +30,33 @@ const FormHeader = (props) => {
                 <section className="form--common Form__email">
                     <label htmlFor="emailForm">
                         <span>Email</span>
-                        <input id="emailForm" type="email" placeholder="Phone" onChange={(e) => changeData(e.target.value, changeEmail)}/>
+                        <input id="emailForm" type="email" placeholder="someone@mail..." onChange={(e) => changeData(e.target.value, changeEmail)}/>
                     </label>
                 </section>
 
                 <section className="form--common Form__phone">
                     <label htmlFor="phoneForm">
                         <span>Contact Number</span>
-                        <input type="tel" id="phoneForm" placeholder="Name"onChange={(e) => changeData(e.target.value, changePhoneNumber)}/>
+                        <input type="tel" id="phoneForm" placeholder="0984221..." onChange={(e) => changeData(e.target.value, changePhoneNumber)}/>
                     </label>
                 </section>
 
                 <section className="form--common Form__address">
                     <label htmlFor="addressForm">
                         <span>Address</span>
-                        <input type="tel" id="addressForm" placeholder="Name"onChange={(e) => changeData(e.target.value, changeAddress)}/>
+                        <input type="tel" id="addressForm" placeholder="Name" onChange={(e) => changeData(e.target.value, changeAddress)}/>
                     </label>
-                </section>   
+                </section>
+
+                <section className="form--common Form__address">
+                    <label htmlFor="descForm">
+                        <span>Description</span>
+                        <textarea id="descForm" className="FormList__detail_content" onChange={(e) => {
+                            changeData(e.target.value, changeDescription);
+                        }}></textarea>    
+                    </label>
+                </section>
+                
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>

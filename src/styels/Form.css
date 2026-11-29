@@ -92,7 +92,6 @@
         flex-direction: column;
         row-gap: 12px;
     }
-
     
     & .FormList__detail_content{
         display: block;
@@ -132,6 +131,8 @@
 
 }
 
+/* Utilities */
+
 .Form__add--item{
     padding: 12px 8px;
     border-radius: 4px;
@@ -147,5 +148,20 @@
         background-color: var(--background-color);
         outline: 1px solid var(--text-color);
         color: var(--text-color);
+    }
+}
+
+.FormList__detail_content{
+    display: block;
+    resize: none;
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 1.2em;
+    height: 120px;
+    border: 1px solid var(--text-color);
+    margin-bottom: 12px;
+    &:focus, &:hover{
+        outline: 2px solid var(--text-color);
     }
 }
