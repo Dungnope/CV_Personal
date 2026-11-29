@@ -4,14 +4,61 @@
     width: 100%;
     height: 100%;
     padding: 16px 20px;
-    font-size: 14pt;
 
     .preview__CV--content{
         margin: 0 auto;
+        padding: 2.54cm;
         max-width: 21cm;
+        min-width: 21cm;
         width: 100%;
         height: 29.7cm;
         background-color: white;
         box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px 1px, rgba(0, 0, 0, 0.3) 0px 1px 3px 2px;
+    }
+
+    .preview__CV_body{
+        padding-top: 16px;
+        border-top: 2px solid var(--horizontal-line);
+        & .preview__CV_body--title{
+            font-size: var(--font-section-heading);
+            font-weight: var(--weight-bold);
+            text-transform: uppercase;
+            letter-spacing: 4pt;
+        }
+
+        .preview__CV_body--content{
+            margin-top: 12px;
+            padding-left: 1cm;
+            & .preview__CV_body--jobTitle{
+                font-size: var(--font-job-title);
+                font-weight: var(--weight-semibold);
+            }
+
+            & .preview__CV_body--work_place_and_time{
+                display: flex;
+                justify-content: space-between;
+                margin-top: 2px;
+                .preview__CV_body--place{
+                    font-size: var(--font-company);
+                    font-weight: var(--weight-medium);
+                }
+
+                .preview__CV_body--time{
+                    font-size: var(--font-date);
+                    font-weight: var(--weight-medium);
+                }
+            }
+
+            & .preview__CV_body--experience_list{
+                margin: 14px 0;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                font-size: var(--font-description);
+                padding-left: 20px;
+                & li::marker{
+                }
+            }
+        }
     }
 }

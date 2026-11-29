@@ -31,7 +31,7 @@ function App() {
           <FormBody 
             titleSection={"Experience"} 
             content={workingExperience} modifierList={modifierWorking} 
-            inputLabel={["Title", "Company", "Responsibilities"]} //keep label in this order
+            inputLabel={["Job title", "Company", "Responsibilities"]} //keep label in this order
           />
           
           <FormBody 
@@ -41,7 +41,7 @@ function App() {
             inputLabel={["Institution", "Major", "Researches"]} //keep label in this order
           />
         </div>
-        <PreviewCV headerSection={{firstName, lastName, email, phone, address}}/>
+        <PreviewCV headerSection={{firstName, lastName, email, phone, address}} bodySection = {{workingExperience, Education}}/>
       </div>
     </>
     

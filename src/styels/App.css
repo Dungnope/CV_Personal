@@ -1,15 +1,37 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root{
     --text-color: #000;
     --background-color: #fff;
+    --horizontal-line: #aaaaaa;
     --primary-color: rgb(36, 48, 63);
+    --secondary-color: rgb(63, 56, 36);
+
+    /* Font weights */
+    --weight-regular: 400;
+    --weight-medium: 600;
+    --weight-semibold: 700;
+    --weight-bold: 750;
+
+    --font-name: 18pt;
+    --font-section-heading: 14pt;
+
+    --font-job-title: 12pt;
+    --font-degree: 12pt;
+
+    --font-company: 10pt;
+    --font-date: 10pt;
+
+    --font-description: 10pt;
+    --font-bullet: 10pt;
+    --font-skills: 10pt;
 }
 
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: "Inter", sans-serif, monospace;
 }
 
 
@@ -26,6 +48,26 @@
         flex-direction: column;
         gap: 12px;
         flex: 1 1 30%;
+        max-height: 32cm;
+        overflow-y: scroll;
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        /* Track */
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+        }
+
+        /* Handle */
+        &::-webkit-scrollbar-thumb {
+          background: var(--secondary-color);
+        }
+
+        /* Handle on hover */
+        &::-webkit-scrollbar-thumb:hover {
+          background: #555;
+        }
     }
 }
 

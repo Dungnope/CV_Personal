@@ -1,4 +1,4 @@
-const FormInput = ({inputLabel, type, content, modifierList}) => {
+const FormInput = ({inputLabel, type, content, modifierList, transferTo}) => {
     
     const takeID = (e) => {
         let ID = e.currentTarget;
@@ -55,7 +55,7 @@ const FormInput = ({inputLabel, type, content, modifierList}) => {
                             let ID = takeID(e);
                             modifierList(content.map(item => {
                                 if(item.id === ID){
-                                    return {...item, [inputLabel.toLowerCase()]: e.target.value};
+                                    return {...item, [transferTo]: e.target.value};
                                 }
                                 else return item;
                             }));
@@ -74,7 +74,6 @@ const FormInput = ({inputLabel, type, content, modifierList}) => {
                     modifierList(content.map(item => {
                         if(item.id === ID){
                             let temp = e.currentTarget.value.split("\n"); //split to array for highlights
-                            console.log(item.highlights);
                             return {...item, highlights: temp};
                         }
                         else return item;
