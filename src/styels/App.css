@@ -4,7 +4,7 @@
     --text-color: #000;
     --background-color: #fff;
     --horizontal-line: #aaaaaa;
-    --primary-color: rgb(36, 48, 63);
+    --primary-color: rgb(0, 0, 0);
     --secondary-color: rgb(63, 56, 36);
 
     /* Font weights */
@@ -42,6 +42,7 @@
     background-color: var(--primary-color);
     margin: 0 auto;
     width: min(100%, 1440px);
+    height: max-content;
 
     .form__container{
         display: flex;

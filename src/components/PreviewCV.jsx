@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import '../styels/PreviewCV.css'
 import { Mail, MapPinHouse, Phone } from 'lucide-react';
 
@@ -56,13 +56,15 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                 {
                     datablock.map(data => {
                         return (
-                            <>
-                                <p key = {crypto.randomUUID()} className="preview__CV_body--jobTitle">{data.title}</p>
+                            <Fragment key={crypto.randomUUID()}>
+                                <p className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>
-                                    {data.date.from === "" 
+                                    {data.date.from === "" || data.date.from === "undefined/" 
                                         ||
-                                    data.date.to === "" ? null : 
+                                    data.date.to === "" 
+                                        || 
+                                    data.date.to === "undefined/" ? null : 
                                         <p className="preview__CV_body--time">{data.date.from} - {data.date.to}</p>
                                     }
                                 </div>
@@ -75,7 +77,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                                         })
                                     }
                                 </ul>
-                            </>
+                            </Fragment>
                         )
                     })
                 }
