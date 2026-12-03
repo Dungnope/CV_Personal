@@ -46,7 +46,7 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                     }}/>
                 </label>
 
-                <label style={{marginTop: "12px", display:"flex", alignItems: "center"}}>
+                <label style={{marginTop: "12px", display:"inline-flex", alignItems: "center"}}>
                     <span>Still work/study?</span>
                     <input style={{width: "auto"}} type="checkbox" name="checkCurrentTimeStatus" onChange={(e) => {
                         let ID = takeID(e);

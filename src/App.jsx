@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import {FormHeader, FormBody} from './components/Form.jsx'
 import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
-import { FormList } from './components/Form_utilities/FormList.jsx';
 
 function App() {
   // heading form
@@ -59,7 +58,48 @@ function App() {
   ]
 
   );
-  const [Education, modifierEducation] = useState([]);
+  const [Education, modifierEducation] = useState([
+    {
+        "title": "Bachelor of Computer Science",
+        "institution": "University of Technology",
+        "date": {
+            "from": "2019-09-01",
+            "to": "2023-06-30"
+        },
+        "highlights": "Studied programming fundamentals, computer architecture, and operating systems\nCompleted coursework in data structures and algorithms\nGraduated with a focus on software engineering",
+        "id": "edu8f21a"
+    },
+    {
+        "title": "Advanced C++ Programming",
+        "institution": "CodeAcademy Institute",
+        "date": {
+            "from": "2023-07-01",
+            "to": "2023-12-15"
+        },
+        "highlights": "Learned modern C++ features and object-oriented programming\nPracticed memory management, templates, and standard library usage\nCompleted practical programming assignments and projects",
+        "id": "edu3b92c"
+    },
+    {
+        "title": "2D Game Development",
+        "institution": "Digital Arts & Technology Center",
+        "date": {
+            "from": "2024-01-10",
+            "to": "2024-06-20"
+        },
+        "highlights": "Explored game design principles and gameplay architecture\nLearned sprite animation, collision detection, and game physics\nDeveloped a small 2D game as a final course project",
+        "id": "edu7d45e"
+    },
+    {
+        "title": "Computer Systems and Architecture",
+        "institution": "Open Learning Academy",
+        "date": {
+            "from": "2024-08-01",
+            "to": "2024-12-20"
+        },
+        "highlights": "Studied CPU architecture, memory hierarchy, and machine-level representations\nLearned how compilers translate source code into executable programs\nPracticed low-level programming and performance analysis",
+        "id": "edu5a61f"
+    }
+  ]);
 
   return (
     <>
