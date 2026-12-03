@@ -75,7 +75,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                                         <p className="preview__CV_body--time">
                                             {`${startMonth}/${startYear}`}
                                             {` - `}
-                                            {data.date.to === "Present" ? data.date.to : `${endMonth}/${endYear}`}
+                                            {data.date.to === new Date().toISOString().slice(0,10) ? "Present" : `${endMonth}/${endYear}`}
                                         </p>
                                     }
                                 </div>

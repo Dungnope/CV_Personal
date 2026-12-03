@@ -12,9 +12,7 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
         return ID.id;
     }
 
-    const [currentDate, updateDate] = useState("");
-    console.log(currentDate);
-
+    const [disableInput, changeStateInput] = useState(false);
 
     if(type === "date"){
         return (
@@ -36,12 +34,11 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                 </label>
                 <label>
                     <span style={{marginTop: '6px'}}>To</span>
-                    <input name="dateData" type="date" value={currentDate} onChange={(e) => {
+                    <input disabled={disableInput} name="dateData" type="date" value={initialValue.to} onChange={(e) => {
                         let ID = takeID(e);
                         modifierList(content.map(item => {
                             if(item.id === ID){
                                 // let [year, month, day] = e.currentTarget.value.split('-');
-                                updateDate(e.currentTarget.value);
                                 return {...item, date: {...item.date, to: e.currentTarget.value}}
                             }
                             else return item;
@@ -53,13 +50,18 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                     <span>Still work/study?</span>
                     <input style={{width: "auto"}} type="checkbox" name="checkCurrentTimeStatus" onChange={(e) => {
                         let ID = takeID(e);
+                        let nowDate = new Date();
+                        let date = nowDate.toISOString().slice(0,10);
                         modifierList(content.map(item => {
                             if(item.id === ID && e.currentTarget.checked){
-                                return {...item, date: {...item.date, to: `Present`}}
+                                console.log(date);
+                                changeStateInput(true);
+                                return {...item, date: {...item.date, to: date}}
                             }
 
                             else if (item.id === ID && !e.currentTarget.checked){
-                                return {...item, date: {...item.date, to: currentDate}}
+                                changeStateInput(false);
+                                return {...item, date: {...item.date, to: date}}
                             }
                             else return item;
                         }));
