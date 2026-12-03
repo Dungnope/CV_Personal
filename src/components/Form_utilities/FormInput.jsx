@@ -36,12 +36,12 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                 </label>
                 <label>
                     <span style={{marginTop: '6px'}}>To</span>
-                    <input name="dateData" type="date" value={initialValue.to} onChange={(e) => {
+                    <input name="dateData" type="date" value={currentDate} onChange={(e) => {
                         let ID = takeID(e);
                         modifierList(content.map(item => {
                             if(item.id === ID){
                                 // let [year, month, day] = e.currentTarget.value.split('-');
-                                updateDate(item.date.to);
+                                updateDate(e.currentTarget.value);
                                 return {...item, date: {...item.date, to: e.currentTarget.value}}
                             }
                             else return item;
