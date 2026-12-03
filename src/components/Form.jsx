@@ -1,6 +1,5 @@
 import { useState } from "react";
 import '../styels/Form.css'
-import { FormList } from "./Form_utilities/FormList";
 import { changeData } from "../utilities";
 import { FormInput } from "./Form_utilities/FormInput";
 
