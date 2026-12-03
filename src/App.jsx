@@ -15,64 +15,49 @@ function App() {
 
   // body form
   const [workingExperience, modifierWorking] = useState(
-    [
+  [
     {
-        "title": "C++ Game Developer",
-        "institution": "Indie Game Studio",
+        "title": "Junior C++ Programmer",
+        "institution": "CodeCraft Software",
         "date": {
-            "from": "01/2022",
-            "to": "08/2023"
+            "from": "2022-12-12",
+            "to": "2023-06-30"
         },
-        "highlights": [
-            "Developed 2D games using C++ and SDL2",
-            "Implemented game loops, collision detection, and input handling",
-            "Optimized game performance and memory usage"
-        ],
+        "highlights": "Wrote C++ utility programs to automate repetitive development tasks\nPracticed pointers, references, memory allocation, and file operations\nDebugged application errors and improved code readability",
         "id": "251fbe1e05"
     },
     {
-        "title": "SDL2 Framework Developer",
-        "institution": "PixelForge Studio",
+        "title": "2D Game Developer",
+        "institution": "Indie Game Studio",
         "date": {
-            "from": "09/2023",
-            "to": "06/2024"
+            "from": "2023-07-01",
+            "to": "2024-02-28"
         },
-        "highlights": [
-            "Created a reusable SDL2 framework for 2D game development",
-            "Designed systems for rendering, audio, and event handling",
-            "Built reusable boilerplate code for beginner game developers"
-        ],
+        "highlights": "Programmed player movement and enemy behavior for a platform game\nCreated level progression, scoring, and health management systems\nIntegrated sprite animations and keyboard-based controls",
         "id": "1a5a9536b6"
     },
     {
-        "title": "Junior C++ Developer",
-        "institution": "TechCore Solutions",
+        "title": "Game Engine Programmer",
+        "institution": "PixelForge Studio",
         "date": {
-            "from": "07/2024",
-            "to": "03/2025"
+            "from": "2024-03-01",
+            "to": "2024-10-31"
         },
-        "highlights": [
-            "Applied object-oriented programming principles in C++ projects",
-            "Worked with data structures and algorithms",
-            "Used Git for version control and collaborative development"
-        ],
-        "id": "3c8d7e9f12"
+        "highlights": "Built a tile map system for loading and rendering game levels\nImplemented entity management using linked lists and dynamic memory\nDeveloped resource loading tools for textures, fonts, and sound effects",
+        "id": "2034lk23"
     },
     {
         "title": "Independent Game Developer",
         "institution": "Freelance",
         "date": {
-            "from": "04/2025",
-            "to": "Present"
+            "from": "2024-11-01",
+            "to": "2025-04-22"
         },
-        "highlights": [
-            "Designed and developed small-scale 2D games using SDL2",
-            "Implemented gameplay mechanics and reusable game systems",
-            "Managed development workflows from prototyping to release"
-        ],
-        "id": "5f6a2b8c91"
+        "highlights": "Created a complete arcade-style game from concept to release\nDesigned enemy patterns, difficulty progression, and reward mechanics\nHandled playtesting, bug fixing, and final game builds",
+        "id": "324sfd"
     }
-]
+  ]
+
   );
   const [Education, modifierEducation] = useState([]);
 

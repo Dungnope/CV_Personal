@@ -49,28 +49,39 @@ const HeaderPersonalInfo = ({firstName, lastName, email, phone, address, descrip
 }
 
 const BodyPersonalInfo = ({datablock, previewTitle}) => {
+
+    const checkDateValid = (dateDate) => {
+        return dateDate.date.from === "" || dateDate.date.from === "undefined/" 
+                                            ||
+        dateDate.date.to === "" || dateDate.date.to === "undefined/" ? true : false
+    }
+
+
     return (
         <section className="preview__CV_body">
             <p className="preview__CV_body--title">{previewTitle}</p>
             <div className="preview__CV_body--content">
                 {
                     datablock.map(data => {
+                        //change date format view
+                        let [startYear, startMonth] = data.date.from.split("-"); 
+                        let [endYear, endMonth] = data.date.to === "Present" ? data.date.to : data.date.to.split("-"); 
                         return (
                             <Fragment key={crypto.randomUUID()}>
                                 <p className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>
-                                    {data.date.from === "" || data.date.from === "undefined/" 
-                                        ||
-                                    data.date.to === "" 
-                                        || 
-                                    data.date.to === "undefined/" ? null : 
-                                        <p className="preview__CV_body--time">{data.date.from} - {data.date.to}</p>
+                                    {  checkDateValid(data) ? null : 
+                                        <p className="preview__CV_body--time">
+                                            {`${startMonth}/${startYear}`}
+                                            {` - `}
+                                            {data.date.to === "Present" ? data.date.to : `${endMonth}/${endYear}`}
+                                        </p>
                                     }
                                 </div>
                                 <ul className="preview__CV_body--experience_list">
                                     {
-                                        data.highlights.map(highlight => {
+                                        data.highlights.split("\n").map(highlight => {
                                             return (
                                                 highlight !== "" ? <li key={crypto.randomUUID()}>{highlight}</li> : null
                                             )
