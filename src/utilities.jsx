@@ -2,4 +2,9 @@ const changeData = (data, fn) => {
     fn(data);
 }
 
-export {changeData};
+const changeDataObj = (obj, data, fn) => {
+    fn({...obj, [data]: data});
+}
+
+
+export {changeData, changeDataObj};

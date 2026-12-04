@@ -1,11 +1,9 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import '../styels/Form.css'
 import { changeData } from "../utilities";
 import { FormInput } from "./Form_utilities/FormInput";
 
-const FormHeader = (props) => {
-    const {changeFirstName, changeLastName, changeEmail, changePhoneNumber, changeAddress, changeDescription} = props;
-
+const FormHeader = ({content, changeGeneralInfor}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
     }
@@ -14,48 +12,41 @@ const FormHeader = (props) => {
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__personal">
                 <p>General information</p>
-                <section className="Form__name">
+                <section className="form--common Form__name">
                     <label htmlFor="firstName">
                         <span>First name</span>
-                        <input type="text" id="firstName" placeholder="firstname" onChange={(e) => changeData(e.target.value, changeFirstName)}/>
+                        <input value={content.firstName.data} type="text" id="firstName" onChange={e => changeGeneralInfor({...content, firstName: {...content.firstName, data: e.target.value}})}/>
                     </label>
 
                     <label htmlFor="lastName">
                         <span>Last name</span>
-                        <input type="text" id="lastName" placeholder="lastname" onChange={(e) => changeData(e.target.value, changeLastName)}/>
-                    </label>
-                </section>
-                            
-                <section className="form--common Form__email">
-                    <label htmlFor="emailForm">
-                        <span>Email</span>
-                        <input id="emailForm" type="email" placeholder="someone@mail..." onChange={(e) => changeData(e.target.value, changeEmail)}/>
+                        <input value={content.lastName.data} type="text" id="lastName" onChange={e => changeGeneralInfor({...content, lastName: {...content.lastName, data: e.target.value}})}/>
                     </label>
                 </section>
 
-                <section className="form--common Form__phone">
-                    <label htmlFor="phoneForm">
-                        <span>Contact Number</span>
-                        <input type="tel" id="phoneForm" placeholder="0984221..." onChange={(e) => changeData(e.target.value, changePhoneNumber)}/>
-                    </label>
-                </section>
+                {Object.entries(content).slice(2).map(data => {
+                    let [key, property] = [data[0], data[1]];
 
-                <section className="form--common Form__address">
-                    <label htmlFor="addressForm">
-                        <span>Address</span>
-                        <input type="tel" id="addressForm" placeholder="Name" onChange={(e) => changeData(e.target.value, changeAddress)}/>
-                    </label>
-                </section>
+                    return (
+                        <Fragment key={property.id}>
+                            <section className="form--common">
+                                <label htmlFor={`${key}Form`}>
+                                    <span>{key.charAt(0).toUpperCase()+key.slice(1)}</span> {/* uppercase first letter */}
+                                    {data[0] !== "description" ?
+                                    <input value={property.data} type="tel" id={`${key}Form`} onChange={e => changeGeneralInfor({...content, [key]: {...content[key], data: e.target.value}})}/>
+                                     :
+                                    <textarea  id={`${key}Form`} value={property.data}
+                                    className="FormList__detail_content"
+                                    onChange={e => changeGeneralInfor({...content, [key]: {...content[key], data: e.target.value}})}
+                                    >
+                                    </textarea>
+                                    }
+                                </label>
+                            </section>
+                        </Fragment>
+                    )
+                })}
 
-                <section className="form--common Form__address">
-                    <label htmlFor="descForm">
-                        <span>Description</span>
-                        <textarea id="descForm" className="FormList__detail_content" onChange={(e) => {
-                            changeData(e.target.value, changeDescription);
-                        }}></textarea>    
-                    </label>
-                </section>
-                
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>

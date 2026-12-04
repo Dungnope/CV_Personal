@@ -13,36 +13,36 @@ const Info = (props) => {
     return null;
 }
 
-const HeaderPersonalInfo = ({firstName, lastName, email, phone, address, description}) => {
+const HeaderPersonalInfo = ({generalInfo}) => {
     return (
         <section className="preview__CV_header">
-            <div className="preview__CV__header--name">{firstName + " " + lastName}</div>
+            <div className="preview__CV__header--name">{generalInfo.firstName.data + " " + generalInfo.lastName.data}</div>
             <ul className="preview__CV__header--info">
-                {   email ?
+                {   generalInfo.email.data ?
                     <div className='preview_logo_data'>
                         <Mail size={20}/>
-                        <Info data={email}/>
+                        <Info data={generalInfo.email.data}/>
                     </div> : null
                 }
 
                 {
-                    phone ?
+                    generalInfo.phone.data ?
                     <div className='preview_logo_data'>
                         <Phone size={20}/>
-                        <Info data={phone}/>
+                        <Info data={generalInfo.phone.data}/>
                     </div> : null
                 }
 
                 {
-                    address ?
+                    generalInfo.address.data ?
                     <div className='preview_logo_data'>
                         <MapPinHouse />
-                        <Info data={address}/>
+                        <Info data={generalInfo.address.data}/>
                     </div> : null
                 }
             </ul>
             <p className="preview__CV__header--desc">
-                {description}
+                {generalInfo.description.data}
             </p>
         </section>
     )
@@ -67,7 +67,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                         let [startYear, startMonth] = data.date.from.split("-"); 
                         let [endYear, endMonth] = data.date.to === "Present" ? data.date.to : data.date.to.split("-"); 
                         return (
-                            <Fragment key={crypto.randomUUID()}>
+                            <Fragment key={data.id}>
                                 <p className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>
@@ -98,18 +98,14 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
 }
 
 const PreviewCV = (props) => {
-    const {firstName, lastName, email, address, phone, description} = props.headerSection;
+    const generalInfo = props.headerSection;
+    console.log(generalInfo);
     const {workingExperience, Education} = props.bodySection;
     return (
         <div className="preview__CV">
             <div className="preview__CV--content">
                 <HeaderPersonalInfo 
-                    firstName={firstName}
-                    lastName={lastName}
-                    email={email}
-                    address={address}
-                    phone={phone}
-                    description={description}
+                    generalInfo={generalInfo}
                 />
                 <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
                 <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>
