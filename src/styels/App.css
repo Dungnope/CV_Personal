@@ -72,3 +72,15 @@
     }
 }
 
+.icon__interact{
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: absolute;
+    right: 6px;
+    &:hover{
+        fill: var(--text-color);
+        color: var(--secondary-color);
+        transform: rotate(12deg);
+    }
+}
+

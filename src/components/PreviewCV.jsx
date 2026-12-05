@@ -67,7 +67,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                         let [startYear, startMonth] = data.date.from.split("-"); 
                         let [endYear, endMonth] = data.date.to === "Present" ? data.date.to : data.date.to.split("-"); 
                         return (
-                            <Fragment key={data.id}>
+                            <div key={data.id} onMouseMove={(e) => console.log(e.currentTarget)}>
                                 <p className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>
@@ -88,7 +88,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                                         })
                                     }
                                 </ul>
-                            </Fragment>
+                            </div>
                         )
                     })
                 }
@@ -99,7 +99,6 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
 
 const PreviewCV = (props) => {
     const generalInfo = props.headerSection;
-    console.log(generalInfo);
     const {workingExperience, Education} = props.bodySection;
     return (
         <div className="preview__CV">

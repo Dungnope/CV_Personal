@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import '../styels/Form.css'
 import { changeData } from "../utilities";
 import { FormInput } from "./Form_utilities/FormInput";
+import { Trash } from "lucide-react";
 
 const FormHeader = ({content, changeGeneralInfor}) => {
     const handleSubmit = (e) => {
@@ -65,12 +66,17 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
                 {/* use child to add component inside component */}
                 {content.map((item, idx) => {
                     return (
-                        <div key={item.id} className={"Form__identical--info"} id={item.id}>
-                            <FormInput inputLabel={inputLabel[0]} modifierList={modifierList} content={content} type={"text"} transferTo={"title"} initialValue={item.title}/>
-                            <FormInput inputLabel={inputLabel[1]} modifierList={modifierList} content={content} type={"text"} transferTo={"institution"} initialValue={item.institution}/>
-                            <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"} initialValue={item.date}/>
-                            <FormInput inputLabel={inputLabel[2]} modifierList={modifierList} content={content} type={"textList"} initialValue={item.highlights}/>
-                        </div>
+                        <Fragment key={item.id}>
+                            <div className={"Form__identical--info"} id={item.id}>
+                                <Trash className="icon__interact" size={22} onClick={() => {
+                                    modifierList(content.filter(dataContent => dataContent.id !== item.id));
+                                }}/>
+                                <FormInput inputLabel={inputLabel[0]} modifierList={modifierList} content={content} type={"text"} transferTo={"title"} initialValue={item.title}/>
+                                <FormInput inputLabel={inputLabel[1]} modifierList={modifierList} content={content} type={"text"} transferTo={"institution"} initialValue={item.institution}/>
+                                <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"} initialValue={item.date}/>
+                                <FormInput inputLabel={inputLabel[2]} modifierList={modifierList} content={content} type={"textList"} initialValue={item.highlights}/>
+                            </div>
+                        </Fragment>
                         )
                     })
                 }
