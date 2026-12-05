@@ -93,21 +93,6 @@
         row-gap: 12px;
         position: relative;
     }
-    
-    & .FormList__detail_content{
-        display: block;
-        resize: none;
-        width: 100%;
-        padding: 8px;
-        border-radius: 8px;
-        font-size: 1.2em;
-        height: 100px;
-        border: 1px solid var(--text-color);
-        margin-bottom: 12px;
-        &:focus, &:hover{
-            outline: 2px solid var(--text-color);
-        }
-    }
 
     .FormList{
         outline: 1px solid var(--text-color);

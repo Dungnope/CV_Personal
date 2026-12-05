@@ -74,7 +74,6 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
     else if(type === "text")
     {
         return(
-            <>
                 <section className="form--common">
                     <label>
                         <span>{inputLabel}</span>
@@ -89,13 +88,12 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                         }}/>
                     </label>
                 </section>
-            </>
         )
     }
     else if (type === "textList"){
         return (
-            <div className="form--common">
-                <p style={{margin: `0 8px 6px 0`, textDecoration: `none`}}>{inputLabel}</p>
+            <section className="form--common">
+                <span style={{margin: `0 8px 6px 0`, textDecoration: `none`}}>{inputLabel}</span>
                 <textarea name="descData" value={initialValue} className="FormList__detail_content" onChange={(e) => {
                     let ID = takeID(e);
                     modifierList(content.map(item => {
@@ -105,7 +103,7 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                         else return item;
                     }))
                 }}></textarea>
-            </div>
+            </section>
         )
     }
 }
