@@ -26,6 +26,7 @@
             border-radius: 4px;
             border: 0.5px solid black;
             width: 100%;
+            font-size: var(--font-description);
         }
     }
     
@@ -143,7 +144,8 @@
     width: 100%;
     padding: 8px;
     border-radius: 8px;
-    font-size: 1.2em;
+    font-size: var(--font-description);
+    text-wrap: stable;
     height: 120px;
     border: 1px solid var(--text-color);
     margin-bottom: 12px;

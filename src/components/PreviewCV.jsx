@@ -53,7 +53,7 @@ const ZoomPreview = ({stateVar, setState}) =>{
         <div  className="preview__CV--zoom">
             <ZoomOut size={20} style={{cursor: 'pointer'}} onClick={() => stateVar > 0 ? setState(+((stateVar - 0.1).toFixed(1))) : null}/>
             <span style={{position: 'absolute', left: '50%', transform: 'translateX(-50%)'}}>{(stateVar*100).toFixed(0)}%</span>
-            <ZoomIn style={{cursor: 'pointer'}} size={20} onClick={() => stateVar < 2 ? setState(+((stateVar + 0.1).toFixed(1))) : null}/>
+            <ZoomIn style={{cursor: 'pointer'}} size={20} onClick={() => stateVar < 1.5 ? setState(+((stateVar + 0.1).toFixed(1))) : null}/>
         </div>
     )
 }

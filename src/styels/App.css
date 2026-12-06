@@ -51,13 +51,14 @@
         position: relative;
         width: 100%;
         flex: 0 1 70%;
-        max-width: 1200px;
+        max-width: 960px;
     }
 
     .form__container{
         display: flex;
         flex-direction: column;
         max-width: 620px;
+        min-width: 240px;
         max-height: calc(100dvh);
         gap: 12px;
         flex: 1 1 30%;
@@ -102,3 +103,14 @@
     }
 }
 
+/* for screen resolution lower than 1064px */
+@media screen and (width < 1200px){
+    .main__container{
+        height: auto;
+    }
+
+    .form__container{
+        position: absolute;
+        display: none !important;
+    }
+}
