@@ -105,8 +105,20 @@
 
 /* for screen resolution lower than 1064px */
 @media screen and (width < 1200px){
-    .form__container{
-        position: absolute;
-        display: none !important;
+    .main__container{
+        overflow: hidden;
+            .form__container{
+            position: absolute;
+            top: 0;
+            height: 100%;
+            right: 30px;
+            max-width: 140px;
+            opacity: 0.2;
+            transition: opacity 0.2s ease-out;
+            &:hover{
+                opacity: 1;
+            }
+        }
     }
+
 }

@@ -18,7 +18,7 @@ const [generalInfor, changeGeneralInfor] = useState({
 
 
   // body form
-  const [workingExperience, modifierWorking] = useState(
+const [workingExperience, modifierWorking] = useState(
   [
     {
         "title": "Junior C++ Programmer",
@@ -62,8 +62,8 @@ const [generalInfor, changeGeneralInfor] = useState({
     }
   ]
 
-  );
-  const [Education, modifierEducation] = useState([
+);
+const [Education, modifierEducation] = useState([
     {
         "title": "Bachelor of Computer Science",
         "institution": "University of Technology",
@@ -104,7 +104,7 @@ const [generalInfor, changeGeneralInfor] = useState({
         "highlights": "Studied CPU architecture, memory hierarchy, and machine-level representations\nLearned how compilers translate source code into executable programs\nPracticed low-level programming and performance analysis",
         "id": "edu5a61f"
     }
-  ]);
+]);
 
   return (
     <>
