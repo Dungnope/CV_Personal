@@ -1,6 +1,6 @@
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import '../styels/PreviewCV.css'
-import { Mail, MapPinHouse, Phone } from 'lucide-react';
+import { Mail, MapPinHouse, Phone, ZapIcon, ZoomIn, ZoomOut } from 'lucide-react';
 
 const Info = (props) => {
     if(props.data !== ""){
@@ -48,6 +48,16 @@ const HeaderPersonalInfo = ({generalInfo}) => {
     )
 }
 
+const ZoomPreview = ({stateVar, setState}) =>{
+    return (
+        <div  className="preview__CV--zoom">
+            <ZoomOut size={20} style={{cursor: 'pointer'}} onClick={() => stateVar > 0 ? setState(+((stateVar - 0.1).toFixed(1))) : null}/>
+            <span style={{position: 'absolute', left: '50%', transform: 'translateX(-50%)'}}>{(stateVar*100).toFixed(0)}%</span>
+            <ZoomIn style={{cursor: 'pointer'}} size={20} onClick={() => stateVar < 2 ? setState(+((stateVar + 0.1).toFixed(1))) : null}/>
+        </div>
+    )
+}
+
 const BodyPersonalInfo = ({datablock, previewTitle}) => {
 
     const checkDateValid = (dateDate) => {
@@ -67,7 +77,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                         let [startYear, startMonth] = data.date.from.split("-"); 
                         let [endYear, endMonth] = data.date.to === "Present" ? data.date.to : data.date.to.split("-"); 
                         return (
-                            <div key={data.id} onMouseMove={(e) => console.log(e.currentTarget)}>
+                            <div key={data.id} >
                                 <p className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>
@@ -100,14 +110,19 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
 const PreviewCV = (props) => {
     const generalInfo = props.headerSection;
     const {workingExperience, Education} = props.bodySection;
+    const [zoomValue, setZoom] = useState(1.0);
+
     return (
-        <div className="preview__CV">
-            <div className="preview__CV--content">
-                <HeaderPersonalInfo 
-                    generalInfo={generalInfo}
-                />
-                <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
-                <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>
+        <div className='preview__CV__container'>
+            <ZoomPreview stateVar={zoomValue} setState={setZoom}/>
+            <div className="preview__CV" style={{zoom: `${zoomValue}`}}>
+                <div className="preview__CV--content">
+                    <HeaderPersonalInfo 
+                        generalInfo={generalInfo}
+                    />
+                    <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
+                    <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>
+                </div>
             </div>
         </div>
     )
