@@ -77,7 +77,7 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                         let [startYear, startMonth] = data.date.from.split("-"); 
                         let [endYear, endMonth] = data.date.to === "Present" ? data.date.to : data.date.to.split("-"); 
                         return (
-                            <div key={data.id} >
+                            <div key={data.id}>
                                 <p className="preview__CV_body--jobTitle">{data.title}</p>
                                 <div className="preview__CV_body--work_place_and_time">
                                     <p className="preview__CV_body--place">{data.institution}</p>

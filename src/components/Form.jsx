@@ -2,18 +2,23 @@ import { Fragment, useState } from "react";
 import '../styels/Form.css'
 import { changeData } from "../utilities";
 import { FormInput } from "./Form_utilities/FormInput";
-import { Trash } from "lucide-react";
+import { ChevronDown, ChevronUp, Trash } from "lucide-react";
 
 const FormHeader = ({content, changeGeneralInfor}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
     }
 
+    const [collapseForm, setCollapseForm] = useState(true);
+
     return(
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__personal">
-                <p>General information</p>
-                <section className="form--common Form__name">
+                <div className="Form__collapse">
+                    <p>General information</p>
+                    <ChevronUp style={collapseForm ? {transform: 'rotateZ(0)'} : {transform: 'rotateZ(180deg)'}} className="Form__collapse--icon" onClick={() => setCollapseForm(!collapseForm)}/>
+                </div>
+                {!collapseForm ?<section className="form--common Form__name">
                     <label htmlFor="firstName">
                         <span>First name</span>
                         <input value={content.firstName.data} type="text" id="firstName" onChange={e => changeGeneralInfor({...content, firstName: {...content.firstName, data: e.target.value}})}/>
@@ -23,9 +28,9 @@ const FormHeader = ({content, changeGeneralInfor}) => {
                         <span>Last name</span>
                         <input value={content.lastName.data} type="text" id="lastName" onChange={e => changeGeneralInfor({...content, lastName: {...content.lastName, data: e.target.value}})}/>
                     </label>
-                </section>
+                </section> : null}
 
-                {Object.entries(content).slice(2).map(data => {
+                {!collapseForm ? Object.entries(content).slice(2).map(data => {
                     let [key, property] = [data[0], data[1]];
 
                     return (
@@ -46,8 +51,7 @@ const FormHeader = ({content, changeGeneralInfor}) => {
                             </section>
                         </Fragment>
                     )
-                })}
-
+                }) : null}
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>
@@ -58,16 +62,19 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
     }
-
+    const [collapseForm, setCollapseForm] = useState(true);
     return(
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
-                <p className="Form__identical--titleHeading">{titleSection}</p>
+                <div className="Form__collapse">
+                    <p className="Form__identical--titleHeading">{titleSection}</p>
+                    <ChevronUp style={collapseForm ? {transform: 'rotateZ(0)'} : {transform: 'rotateZ(180deg)'}} className="Form__collapse--icon" onClick={() => setCollapseForm(!collapseForm)}/>
+                </div>
                 {/* use child to add component inside component */}
-                {content.map((item, idx) => {
+                {!collapseForm ? content.map((item, idx) => {
                     return (
                         <Fragment key={item.id}>
-                            <div className={"Form__identical--info"} id={item.id}>
+                            <div className="Form__identical--info" id={item.id}>
                                 <Trash className="icon__interact" size={22} onClick={() => {
                                     modifierList(content.filter(dataContent => dataContent.id !== item.id));
                                 }}/>
@@ -78,14 +85,20 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
                             </div>
                         </Fragment>
                         )
-                    })
+                    }) : null
                 }
 
                 {/* modifierList add new blank form */}
                 <button className="Form__add--item" type="button"
-                onClick={
-                    () => modifierList([...content,
-                    {title:"", institution:"", date:{from:"", to: ""}, highlights: "", id: Math.floor(Math.random() * Date.now()).toString(16)}])}>+</button>
+                    onClick={
+                        () => {modifierList([...content,
+                        {title:"", institution:"", date:{from:"", to: ""}, highlights: "", id:Math.floor(Math.random() * Date.now()).toString(16)}])
+                        collapseForm ? setCollapseForm(!collapseForm) : null
+                        onclick="document.location='https://www.w3schools.com/html/default.asp'"
+                    }
+                    }>
+                    +
+                </button>
                 <button className="Form__Btn--submit" type="submit">Submit data</button>
             </form>
         </>

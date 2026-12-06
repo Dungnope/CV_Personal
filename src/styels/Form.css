@@ -93,6 +93,7 @@
         flex-direction: column;
         row-gap: 12px;
         position: relative;
+        transition:  1.2s ease-in;
     }
 
     .FormList{
@@ -151,5 +152,15 @@
     margin-bottom: 12px;
     &:focus, &:hover{
         outline: 2px solid var(--text-color);
+    }
+}
+
+.Form__collapse{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    & .Form__collapse--icon{
+        cursor: pointer;
+        transition: transform 0.2s ease-in;
     }
 }

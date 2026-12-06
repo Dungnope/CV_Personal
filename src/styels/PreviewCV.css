@@ -13,12 +13,13 @@
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
     z-index: 1;
     user-select: none;
-    opacity: 1;
+    opacity: 0.5;
     font-variant-numeric: tabular-nums;
     &:hover{
         opacity: 1;
     }
 }
+
 .preview__CV{
     background-color: rgba(155, 152, 152, 0.712);
     width: 100%;
@@ -145,8 +146,6 @@
         }
     }
 }
-
-
 
 /* Utilities for Preview */
 .preview_logo_data{
