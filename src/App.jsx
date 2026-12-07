@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { startTransition, useEffect, useState, ViewTransition } from 'react'
 import {FormHeader, FormBody} from './components/Form.jsx'
 import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
+import { List } from 'lucide-react'
 
 function App() {
   // heading form
@@ -106,29 +107,40 @@ const [Education, modifierEducation] = useState([
     }
 ]);
 
+const [showFormContainer, setShowFormContainer] = useState(true);
+
   return (
     <>
       <div className='main__container'>
+        <span title='Show or hide form container' className='Form__showhide' onClick={() => {
+          startTransition(() => setShowFormContainer(!showFormContainer));
+        }}>
+          <List size={26}/>
+        </span>
         <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education}}/>
-        <div className='form__container'>
-          <FormHeader
-            changeGeneralInfor={changeGeneralInfor}
-            content={generalInfor}
-          />
+        { showFormContainer &&
+          <ViewTransition enter="slide-in" exit="slide-out">
+            <div className='form__container'>
+              <FormHeader
+                changeGeneralInfor={changeGeneralInfor}
+                content={generalInfor}
+              />
 
-          <FormBody
-            titleSection={"Experience"} 
-            content={workingExperience} modifierList={modifierWorking} 
-            inputLabel={["Job title", "Company", "Responsibilities"]} //keep label in this order
-          />
-          
-          <FormBody 
-            titleSection={"Education"} 
-            content={Education} 
-            modifierList={modifierEducation} 
-            inputLabel={["Institution", "Major", "Researches"]} //keep label in this order
-          />
-        </div>
+              <FormBody
+                titleSection={"Experience"} 
+                content={workingExperience} modifierList={modifierWorking} 
+                inputLabel={["Job title", "Company", "Responsibilities"]} //keep label in this order
+              />
+
+              <FormBody 
+                titleSection={"Education"} 
+                content={Education} 
+                modifierList={modifierEducation} 
+                inputLabel={["Institution", "Major", "Researches"]} //keep label in this order
+              />
+            </div>
+          </ViewTransition>
+        }
       </div>
     </>
   )

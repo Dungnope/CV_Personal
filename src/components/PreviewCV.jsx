@@ -77,28 +77,30 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
                         let [startYear, startMonth] = data.date.from.split("-"); 
                         let [endYear, endMonth] = data.date.to === "Present" ? data.date.to : data.date.to.split("-"); 
                         return (
-                            <div key={data.id}>
-                                <p className="preview__CV_body--jobTitle">{data.title}</p>
-                                <div className="preview__CV_body--work_place_and_time">
-                                    <p className="preview__CV_body--place">{data.institution}</p>
-                                    {  checkDateValid(data) ? null : 
-                                        <p className="preview__CV_body--time">
-                                            {`${startMonth}/${startYear}`}
-                                            {` - `}
-                                            {data.date.to === new Date().toISOString().slice(0,10) ? "Present" : `${endMonth}/${endYear}`}
-                                        </p>
-                                    }
+                            <Fragment key={data.id}>
+                                <div>
+                                    <p className="preview__CV_body--jobTitle">{data.title}</p>
+                                    <div className="preview__CV_body--work_place_and_time">
+                                        <p className="preview__CV_body--place">{data.institution}</p>
+                                        {  checkDateValid(data) ? null : 
+                                            <p className="preview__CV_body--time">
+                                                {`${startMonth}/${startYear}`}
+                                                {` - `}
+                                                {data.date.to === new Date().toISOString().slice(0,10) ? "Present" : `${endMonth}/${endYear}`}
+                                            </p>
+                                        }
+                                    </div>
+                                    <ul className="preview__CV_body--experience_list">
+                                        {
+                                            data.highlights.split("\n").map((highlight, idx) => {
+                                                return (
+                                                    highlight !== "" ? <li key={highlight+idx}>{highlight}</li> : null
+                                                )
+                                            })
+                                        }
+                                    </ul>
                                 </div>
-                                <ul className="preview__CV_body--experience_list">
-                                    {
-                                        data.highlights.split("\n").map(highlight => {
-                                            return (
-                                                highlight !== "" ? <li key={crypto.randomUUID()}>{highlight}</li> : null
-                                            )
-                                        })
-                                    }
-                                </ul>
-                            </div>
+                            </Fragment>
                         )
                     })
                 }
