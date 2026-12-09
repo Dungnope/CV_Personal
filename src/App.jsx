@@ -3,7 +3,7 @@ import {FormHeader, FormBody} from './components/Form.jsx'
 import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
-import { List, Moon, Sun } from 'lucide-react'
+import { Eraser, List, Moon, Sun } from 'lucide-react'
 
 function App() {
   // heading form
@@ -121,6 +121,20 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         <span title='change dark and light mode' className='Form__darklight' onClick={() => {
           setViewMode(!darkMode);
         }}> {darkMode ? <Moon /> : <Sun />}
+        </span>
+
+        <span title='delete all data' className='Form__erase-all' onClick={() => {
+          modifierWorking([]); modifierEducation([]); changeGeneralInfor(
+              {
+                firstName: { data: "", id: "11" },
+                lastName: { data: "", id: "22" },
+                email: { data: "", id: "33" },
+                phone: { data: "", id: "44" },
+                address: { data: "", id: "55" },
+                description: { data: "", id: "66" }
+              }
+            );
+        }}> <Eraser />
         </span>
 
         <ViewTransition>
