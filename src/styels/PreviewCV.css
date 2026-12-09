@@ -1,6 +1,8 @@
   
 .preview__CV--zoom{
-    background-color: white;
+    background-color: var(--background-color);
+    outline: 2px solid var(--text-color);
+    color: var(--text-color);
     position: absolute;
     left: 50%;
     top: calc(100% - 50px);
@@ -52,6 +54,7 @@
         }
 
     .preview__CV--content{
+        color: var(--text-color);
         margin: 0 auto;
         padding: 2.54cm;
         max-width: 21cm;

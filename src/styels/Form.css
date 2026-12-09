@@ -8,7 +8,7 @@
     flex-direction: column;
     row-gap: 12px;
     height: fit-content;
-    background-color: white;
+    background-color: var(--background-color);
     max-width: 100%;
 
     & p{
@@ -16,7 +16,9 @@
     }
 
     & label {
+        color: var(--text-color);
         & span{
+            
             margin: 0 8px 6px 0;
             display: inline-block;
         }
@@ -24,9 +26,11 @@
         & input{
             padding: 12px 8px;
             border-radius: 4px;
-            border: 0.5px solid black;
+            border: 0.5px solid var(--text-color);
             width: 100%;
             font-size: var(--font-description);
+            color: var(--text-color);
+            background-color: var(--background-color);
         }
     }
     
@@ -43,14 +47,16 @@
         &:hover{
             background-color: transparent;
             color: var(--text-color);
-            transition: ease-in-out 0.25s ;
+            transition: background-color ease-in-out 0.25s ;
         }
     }
 
 }
 
 .Form__personal{
-    
+    &  p{
+        color: var(--text-color);
+    }
     .Form__name{
         display: flex;
         justify-content: space-around;
@@ -69,6 +75,8 @@
         & label input{
             width: 100%;
         }
+
+        & span {color: var(--text-color) !important;}
     }
 
     .Form__email{
@@ -83,17 +91,18 @@
 .Form__identical{
     .Form__identical--titleHeading{
         text-decoration: underline;
+        color: var(--text-color);
     }
 
     .Form__identical--info{
-        outline: 4px solid var(--primary-color);
+        outline: 4px solid var(--thumb_bar-color);
         border-radius: 4px;
         padding: 8px;
         display: flex;
         flex-direction: column;
         row-gap: 12px;
         position: relative;
-        transition:  1.2s ease-in;
+        transition: 1.2s ease-in;
     }
 
     .FormList{
@@ -149,6 +158,8 @@
     text-wrap: stable;
     height: 120px;
     border: 1px solid var(--text-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
     margin-bottom: 12px;
     &:focus, &:hover{
         outline: 2px solid var(--text-color);
@@ -162,5 +173,6 @@
     & .Form__collapse--icon{
         cursor: pointer;
         transition: transform 0.2s ease-in;
+        color: var(--text-color);
     }
 }

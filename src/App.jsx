@@ -3,7 +3,7 @@ import {FormHeader, FormBody} from './components/Form.jsx'
 import PreviewCV from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
-import { List } from 'lucide-react'
+import { List, Moon, Sun } from 'lucide-react'
 
 function App() {
   // heading form
@@ -106,18 +106,26 @@ const [Education, modifierEducation] = useState([
         "id": "edu5a61f"
     }
 ]);
+const [darkMode, setViewMode] = useState(false);
 
 const [showFormContainer, setShowFormContainer] = useState(true);
 
   return (
     <>
-      <div className='main__container'>
+      <div className={darkMode ? "main__container dark-theme" : "main__container"}>
         <span title='Show or hide form container' className='Form__showhide' onClick={() => {
           startTransition(() => setShowFormContainer(!showFormContainer));
-        }}>
-          <List size={26}/>
+        }}> <List size={26}/>
         </span>
-        <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education}}/>
+
+        <span title='change dark and light mode' className='Form__darklight' onClick={() => {
+          setViewMode(!darkMode);
+        }}> {darkMode ? <Moon /> : <Sun />}
+        </span>
+
+        <ViewTransition>
+          <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education}}/>
+        </ViewTransition>
         { showFormContainer &&
           <ViewTransition enter="slide-in" exit="slide-out">
             <div className='form__container'>
@@ -126,13 +134,13 @@ const [showFormContainer, setShowFormContainer] = useState(true);
                 content={generalInfor}
               />
 
-              <FormBody
+              <FormBody key={"working"}
                 titleSection={"Experience"} 
                 content={workingExperience} modifierList={modifierWorking} 
                 inputLabel={["Job title", "Company", "Responsibilities"]} //keep label in this order
               />
 
-              <FormBody 
+              <FormBody key={"education"}
                 titleSection={"Education"} 
                 content={Education} 
                 modifierList={modifierEducation} 

@@ -93,7 +93,7 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
     else if (type === "textList"){
         return (
             <section className="form--common">
-                <span style={{margin: `0 8px 6px 0`, textDecoration: `none`}}>{inputLabel}</span>
+                <span style={{margin: `0 8px 6px 0`, textDecoration: `none`, color: `var(--text-color)`}}>{inputLabel}</span>
                 <textarea name="descData" value={initialValue} className="FormList__detail_content" onChange={(e) => {
                     let ID = takeID(e);
                     modifierList(content.map(item => {
