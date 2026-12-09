@@ -7,7 +7,7 @@
     --horizontal-line: #aaaaaa;
     --primary-color: hsl(220, 43%, 11%);
     --secondary-color: rgb(63, 56, 36);
-    --thumb_bar-color: rgb(73, 70, 116);
+    --thumb_bar-color: hsl(174, 100%, 37%);
 
     /* Font weights */
     --weight-regular: 400;

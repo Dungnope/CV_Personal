@@ -157,12 +157,26 @@
     font-size: var(--font-description);
     text-wrap: stable;
     height: 120px;
-    border: 1px solid var(--text-color);
+    border: 1px solid var(--thumb_bar-color);
     background-color: var(--background-color);
     color: var(--text-color);
     margin-bottom: 12px;
     &:focus, &:hover{
-        outline: 2px solid var(--text-color);
+        outline: 2px solid var(--thumb_bar-color);
+    }
+
+    &::-webkit-scrollbar {
+        width: 4px
+    }
+            /* Track */
+    &::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+      background: var(--thumb_bar-color);
+      border-radius: 12px;
     }
 }
 
