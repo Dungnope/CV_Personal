@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const FormInput = ({inputLabel, type, content, modifierList, transferTo, initialValue}) => {
+const FormInput = ({inputLabel, type, content, modifierList, transferTo, initialValue, isEdited}) => {
     const takeID = (e) => {
         let ID = e.currentTarget;
         while(ID.id === undefined || ID.id === ""){
@@ -54,7 +54,6 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                         let date = nowDate.toISOString().slice(0,10);
                         modifierList(content.map(item => {
                             if(item.id === ID && e.currentTarget.checked){
-                                console.log(date);
                                 changeStateInput(true);
                                 return {...item, date: {...item.date, to: date}}
                             }
@@ -76,8 +75,8 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
         return(
                 <section className="form--common">
                     <label>
-                        <span>{inputLabel}</span>
-                        <input name="contentData" value={initialValue} type={type} onChange={(e) => {
+                        {isEdited ? <span>{inputLabel}</span> : null}
+                        <input disabled={!isEdited} name="contentData" value={initialValue} type={type} onChange={(e) => {
                             let ID = takeID(e);
                             modifierList(content.map(item => {
                                 if(item.id === ID){

@@ -153,18 +153,26 @@
 
 }
 
-.icon__interact{
-    cursor: pointer;
-    transition: transform 0.2s ease;
-    position: absolute;
-    right: 6px;
-    color: var(--text-color);
-    &:hover{
-        fill: var(--text-color);
-        color: var(--secondary-color);
-        transform: rotate(12deg);
-    }
+.icon__interact--box{
+  position: relative;
+  height: fit-content;
+  display: inline-flex;
+  justify-content: end;
+  gap: 4px;
+  right: 6px;
+  .icon__interact{
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      color: var(--text-color);
+      &:hover{
+          fill: var(--text-color);
+          color: var(--secondary-color);
+          transform: rotate(12deg);
+      }
+  }
 }
+
+
 
 /* custom transition for form container */
 

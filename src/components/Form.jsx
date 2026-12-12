@@ -2,7 +2,7 @@ import { Fragment, useState,  } from "react";
 import '../styels/Form.css'
 import { changeData } from "../utilities";
 import { FormInput } from "./Form_utilities/FormInput";
-import {ChevronUp, Trash } from "lucide-react";
+import {ChevronUp, Edit, Save, SaveCheck, Trash } from "lucide-react";
 
 const FormHeader = ({content, changeGeneralInfor}) => {
     const handleSubmit = (e) => {
@@ -52,9 +52,39 @@ const FormHeader = ({content, changeGeneralInfor}) => {
                         </Fragment>
                     )
                 }) : null}
-                <button className="Form__Btn--submit" type="submit">Submit data</button>
+                {/* <button className="Form__Btn--submit" type="submit">Submit data</button> */}
             </form>
         </>
+    )
+}
+
+const FormIdentical = ({item, modifierList, content, inputLabel}) => {
+    const [editData, changeEditData] = useState(false);
+    return(
+        <div className="Form__identical--info" id={item.id} style={!editData ? {rowGap: "2px"}: null}>
+            <div title="delete, edit, save data" className="icon__interact--box">
+                <Trash className="icon__interact" size={22} onClick={() => {
+                    modifierList(content.filter(dataContent => dataContent.id !== item.id));
+                }}/>
+
+                <Edit color="red" className="icon__interact" 
+                    onClick={(e) => {changeEditData(true);}}
+                />
+
+                <SaveCheck color="green" className="icon__interact" 
+                    onClick={(e) => {changeEditData(false);}}
+                />
+            </div>
+            <FormInput isEdited={editData} inputLabel={inputLabel[0]} modifierList={modifierList} content={content} type={"text"} transferTo={"title"} initialValue={item.title}/>
+            { editData ? //if want to edit
+                <>
+                    <FormInput isEdited={editData} inputLabel={inputLabel[1]} modifierList={modifierList} content={content} type={"text"} transferTo={"institution"} initialValue={item.institution}/>
+                    <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"} initialValue={item.date}/>
+                    <FormInput inputLabel={inputLabel[2]} modifierList={modifierList} content={content} type={"textList"} initialValue={item.highlights}/> 
+                </>
+                : null
+            }
+        </div>
     )
 }
 
@@ -62,6 +92,7 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
     }
+
     const [collapseForm, setCollapseForm] = useState(true);
     return(
         <>
@@ -75,15 +106,7 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
                     {!collapseForm ? content.map((item, idx) => {
                         return (
                             <Fragment key={item.id}>
-                                <div className="Form__identical--info" id={item.id}>
-                                    <Trash className="icon__interact" size={22} onClick={() => {
-                                        modifierList(content.filter(dataContent => dataContent.id !== item.id));
-                                    }}/>
-                                    <FormInput inputLabel={inputLabel[0]} modifierList={modifierList} content={content} type={"text"} transferTo={"title"} initialValue={item.title}/>
-                                    <FormInput inputLabel={inputLabel[1]} modifierList={modifierList} content={content} type={"text"} transferTo={"institution"} initialValue={item.institution}/>
-                                    <FormInput inputLabel={""} modifierList={modifierList} content={content} type={"date"} initialValue={item.date}/>
-                                    <FormInput inputLabel={inputLabel[2]} modifierList={modifierList} content={content} type={"textList"} initialValue={item.highlights}/>
-                                </div>
+                                <FormIdentical item={item} modifierList={modifierList} content={content} inputLabel={inputLabel}/>
                             </Fragment>
                         )
                     }) : null
@@ -95,12 +118,11 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
                         () => {modifierList([...content,
                         {title:"", institution:"", date:{from:"", to: ""}, highlights: "", id:Math.floor(Math.random() * Date.now()).toString(16)}])
                         collapseForm ? setCollapseForm(!collapseForm) : null
-                        onclick="document.location='https://www.w3schools.com/html/default.asp'"
                     }
                     }>
                     +
                 </button>
-                <button className="Form__Btn--submit" type="submit">Submit data</button>
+                {/* <button className="Form__Btn--submit" type="submit">Submit data</button> */}
             </form>
         </>
     )
