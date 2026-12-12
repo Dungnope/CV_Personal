@@ -57,7 +57,7 @@
     transition: color 1.2s ease;
 
     
-    .Form__showhide, .Form__darklight, .Form__erase-all{
+    .Form__showhide, .Form__darklight, .Form__erase-all, .Form__downloadCV{
         z-index: 1;
         top: 10px;
         border-radius: 50%;
@@ -88,7 +88,7 @@
         }
     }
 
-    .Form__darklight, .Form__erase-all{
+    .Form__darklight, .Form__erase-all, .Form__downloadCV{
       top: 80px;
       & .lucide{
           top: 50%;
@@ -100,6 +100,10 @@
 
     .Form__erase-all{
       top: 150px;
+    }
+
+    .Form__downloadCV{
+      top: 220px;
     }
 
     .preview__CV__container{
@@ -251,4 +255,27 @@
             }
         }
     }
+}
+
+@media print{
+  
+  @page{
+    size: A4 portrait;
+    padding: 1in;
+  }
+
+  .main__container{
+    display: none;
+  }
+  .preview__CV--content--print{
+    box-shadow: none;
+    display: block;
+  }
+
+  /* avoid break a section to next page, must go both section */
+  .preview__CV--content--print .preview__CV_body--content >  div{
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
 }

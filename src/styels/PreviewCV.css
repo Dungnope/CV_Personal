@@ -156,3 +156,99 @@
     align-items: center;
     column-gap: 4px;
 }
+
+/* for print section */
+.preview__CV--content--print{
+        color: var(--text-color);
+        margin: 0 auto;
+        max-width: 21cm;
+        min-width: 21cm;
+        aspect-ratio: 210/297;
+        background-color: var(--background-color);
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px 1px, rgba(0, 0, 0, 0.3) 0px 1px 3px 2px;
+        display: none;
+    }
+
+    .preview__CV_header{
+
+    }
+
+    .preview__CV__header--name{
+        font-size: var(--font-name);
+        font-weight: var(--weight-semibold);
+        letter-spacing: 8px;
+        margin-bottom: 16px;
+    }
+
+    .preview__CV__header--info{
+        & li{
+            list-style-type: none;
+            position: relative;
+        }
+
+        & span{
+            font-size: var(--font-bullet);
+            line-height: 2px;
+        }
+
+        border-top: 2px solid var(--horizontal-line);
+        display: inline-flex;
+        justify-content: flex-start;
+        align-items: center;
+        column-gap: 16px;
+        font-size: var(--font-bullet);
+        font-weight: var(--weight-medium);
+        padding-top: 16px;
+    }
+
+    .preview__CV__header--desc{
+        padding-left: 1cm;
+        text-align: justify;
+        margin: 32px 0 16px 0;
+    }
+
+.preview__CV_body{
+    padding-top: 16px;
+    border-top: 2px solid var(--horizontal-line);
+    & .preview__CV_body--title{
+        font-size: var(--font-section-heading);
+        font-weight: var(--weight-bold);
+        text-transform: uppercase;
+        letter-spacing: 4pt;
+    }
+
+    .preview__CV_body--content{
+        margin-top: 12px;
+        padding-left: 1cm;
+        & .preview__CV_body--jobTitle{
+            font-size: var(--font-job-title);
+            font-weight: var(--weight-semibold);
+        }
+
+        & .preview__CV_body--work_place_and_time{
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2px;
+            .preview__CV_body--place{
+                font-size: var(--font-company);
+                font-weight: var(--weight-medium);
+            }
+
+            .preview__CV_body--time{
+                font-size: var(--font-date);
+                font-weight: var(--weight-medium);
+            }
+        }
+
+        & .preview__CV_body--experience_list{
+            margin: 14px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: var(--font-description);
+            padding-left: 20px;
+            & li::marker{
+            }
+        }
+    }
+}

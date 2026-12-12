@@ -1,9 +1,10 @@
 import { startTransition, useEffect, useState, ViewTransition } from 'react'
 import {FormHeader, FormBody} from './components/Form.jsx'
-import PreviewCV from './components/PreviewCV.jsx'
+import {PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
-import { Eraser, List, Moon, Sun } from 'lucide-react'
+import { Download, DownloadCloud, Eraser, List, Moon, Sun } from 'lucide-react'
+import { HeaderPersonalInfo, BodyPersonalInfo } from './components/PreviewCV.jsx'
 
 function App() {
   // heading form
@@ -137,6 +138,10 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         }}> <Eraser />
         </span>
 
+        <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
+          <DownloadCloud />
+        </span>
+
         <ViewTransition>
           <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education}}/>
         </ViewTransition>
@@ -163,6 +168,13 @@ const [showFormContainer, setShowFormContainer] = useState(true);
             </div>
           </ViewTransition>
         }
+      </div>
+      <div className="preview__CV--content--print">
+        <HeaderPersonalInfo 
+            generalInfo={generalInfor}
+        />
+        <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
+        <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>
       </div>
     </>
   )

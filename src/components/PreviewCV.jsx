@@ -130,4 +130,4 @@ const PreviewCV = (props) => {
     )
 }
 
-export default PreviewCV
+export{PreviewCV, Info, HeaderPersonalInfo, BodyPersonalInfo}
