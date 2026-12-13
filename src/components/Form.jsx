@@ -128,14 +128,16 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
 const FormListData = ({titleSection, content, modifierList, inputLabel}) =>{
     const [collapseForm, setCollapseForm] = useState(false);
     return (
-            <form onSubmit={(e) => e.preventDefault()} className="Form Form__identical" tabIndex={-1} id={content[0].id}>
+            <form onSubmit={(e) => e.preventDefault()} className="Form Form__identical">
                 <div className="Form__collapse">
                     <p className="Form__identical--titleHeading">{titleSection}</p>
                     <ChevronUp style={collapseForm ? {transform: 'rotateZ(0)'} : {transform: 'rotateZ(180deg)'}} className="Form__collapse--icon" onClick={() => setCollapseForm(!collapseForm)}/>
                 </div>
                 {/* use child to add component inside component */}
                     {!collapseForm ?
-                        <FormInput initialValue={content[0].highlights} type={"textList"} content={content} modifierList={modifierList}/> : null
+                        <div id={content[0].id}  tabIndex={-1}>
+                            <FormInput initialValue={content[0].highlights} type={"textList"} content={content} modifierList={modifierList}/>
+                        </div> : null
                     }
                 {/* <button className="Form__Btn--submit" type="submit">Submit data</button> */}
             </form>
