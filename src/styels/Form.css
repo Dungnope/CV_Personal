@@ -1,7 +1,7 @@
 .Form{
     border-radius: 12px;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-    padding: 18px 8px 8px 8px;
+    padding: 10px 10px 10px 10px;
     font-family: "Inter Tight", monospace, sans-serif;
     font-size: 1em;
     display: flex;
@@ -35,7 +35,7 @@
             &:disabled{
                 background-color: transparent;
                 border: none;
-                font-size: var(--font-section-heading);
+                font-size: 13px;
             }
         }
     }
@@ -108,6 +108,10 @@
         flex-direction: column;
         row-gap: 12px;
         position: relative;
+
+        &:focus{
+            outline: 4px solid var(--focus-color);
+        }
     }
 
     .FormList{

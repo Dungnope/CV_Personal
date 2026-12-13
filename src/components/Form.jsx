@@ -61,17 +61,17 @@ const FormHeader = ({content, changeGeneralInfor}) => {
 const FormIdentical = ({item, modifierList, content, inputLabel}) => {
     const [editData, changeEditData] = useState(false);
     return(
-        <div className="Form__identical--info" id={item.id} style={!editData ? {rowGap: "2px"}: null}>
+        <div onFocus={(e) => {changeEditData(true)}} className="Form__identical--info" tabIndex={-1} id={item.id} style={!editData ? {rowGap: "2px"}: null}>
             <div title="delete, edit, save data" className="icon__interact--box">
-                <Trash className="icon__interact" size={22} onClick={() => {
+                <Trash size={20} className="icon__interact" onClick={() => {
                     modifierList(content.filter(dataContent => dataContent.id !== item.id));
                 }}/>
 
-                <Edit color="red" className="icon__interact" 
+                <Edit size={20} color="red" className="icon__interact" 
                     onClick={(e) => {changeEditData(true);}}
                 />
 
-                <SaveCheck color="green" className="icon__interact" 
+                <SaveCheck size={20} color="green" className="icon__interact" 
                     onClick={(e) => {changeEditData(false);}}
                 />
             </div>
@@ -93,7 +93,7 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
         e.preventDefault();
     }
 
-    const [collapseForm, setCollapseForm] = useState(true);
+    const [collapseForm, setCollapseForm] = useState(false);
     return(
         <>
             <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
