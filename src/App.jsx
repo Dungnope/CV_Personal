@@ -4,7 +4,8 @@ import {BodyPersonalInfoList, PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
 import { Download, DownloadCloud, Eraser, List, Moon, Sun } from 'lucide-react'
-import { HeaderPersonalInfo, BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/PreviewCV.jsx'
+import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
+import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
 
 function App() {
   // heading form
@@ -108,7 +109,10 @@ const [Education, modifierEducation] = useState([
     }
 ]);
 const [Skills, modifierSkill] = useState([
-  {id: "312kjh12", highlights: ""}
+  {
+    id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA",
+    highlights: "Proficient in C++ programming, including object-oriented design, modern language features, and efficient implementation of software components.\nStrong understanding of data structures, algorithms, memory management, and computational complexity for building optimized applications.\nExperienced in developing 2D games using SDL2, implementing game loops, rendering systems, collision detection, and real-time input handling.\nFamiliar with software architecture, modular programming, design patterns, and writing maintainable and reusable code.\nSkilled in debugging, profiling, identifying performance bottlenecks, and optimizing applications for memory efficiency and runtime performance.\nComfortable using Git and GitHub for version control, source code management, collaborative development, and project maintenance."
+  }
 ])
 
 const [darkMode, setViewMode] = useState(false);
