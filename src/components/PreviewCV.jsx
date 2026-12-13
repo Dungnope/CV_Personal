@@ -111,6 +111,37 @@ const BodyPersonalInfo = ({datablock, previewTitle}) => {
     )
 }
 
+const BodyPersonalInfoList = ({datablock, previewTitle}) => {
+    return (
+        <section className="preview__CV_body">
+            <p className="preview__CV_body--title">{previewTitle}</p>
+            <div className="preview__CV_body--content">
+                {
+                    datablock.map(data => {
+                        return (
+                            <Fragment key={data.id}>
+                                <a className="delete__underline" href={"#"+data.id}>
+                                    <div>
+                                        <ul className="preview__CV_body--experience_list">
+                                            {
+                                                data.highlights.split("\n").map((highlight, idx) => {
+                                                    return (
+                                                        highlight !== "" ? <li key={highlight+idx}>{highlight}</li> : null
+                                                    )
+                                                })
+                                            }
+                                        </ul>
+                                    </div>
+                                </a>
+                            </Fragment>
+                        )
+                    })
+                }
+            </div>
+        </section> 
+    )
+}
+
 const BodyPersonalInfoForPrint = ({datablock, previewTitle}) => {
 
     const checkDateValid = (dateDate) => {
@@ -163,9 +194,40 @@ const BodyPersonalInfoForPrint = ({datablock, previewTitle}) => {
     )
 }
 
+const BodyPersonalInfoListForPrint = ({datablock, previewTitle}) => {
+    return (
+        <section className="preview__CV_body">
+            <p className="preview__CV_body--title">{previewTitle}</p>
+            <div className="preview__CV_body--content">
+                {
+                    datablock.map(data => {
+                        return (
+                            <Fragment key={data.id}>
+                                <div className="delete__underline" href={"#"+data.id}>
+                                    <div>
+                                        <ul className="preview__CV_body--experience_list">
+                                            {
+                                                data.highlights.split("\n").map((highlight, idx) => {
+                                                    return (
+                                                        highlight !== "" ? <li key={highlight+idx}>{highlight}</li> : null
+                                                    )
+                                                })
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </Fragment>
+                        )
+                    })
+                }
+            </div>
+        </section> 
+    )
+}
+
 const PreviewCV = (props) => {
     const generalInfo = props.headerSection;
-    const {workingExperience, Education} = props.bodySection;
+    const {workingExperience, Education, Skills} = props.bodySection;
     const [zoomValue, setZoom] = useState(1.0);
 
     return (
@@ -178,10 +240,11 @@ const PreviewCV = (props) => {
                     />
                     <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
                     <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>
+                    <BodyPersonalInfoList datablock={Skills} previewTitle={"Skills"}/>
                 </div>
             </div>
         </div>
     )
 }
 
-export{PreviewCV, Info, HeaderPersonalInfo, BodyPersonalInfo, BodyPersonalInfoForPrint}
+export{PreviewCV, Info, HeaderPersonalInfo, BodyPersonalInfo, BodyPersonalInfoList, BodyPersonalInfoListForPrint, BodyPersonalInfoForPrint}

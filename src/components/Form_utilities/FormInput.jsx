@@ -76,7 +76,7 @@ const FormInput = ({inputLabel, type, content, modifierList, transferTo, initial
                 <section className="form--common">
                     <label>
                         {isEdited ? <span>{inputLabel}</span> : null}
-                        <input disabled={!isEdited} name="contentData" value={initialValue} type={type} onChange={(e) => {
+                        <input onFocus={(e) => e.stopPropagation()} disabled={!isEdited} name="contentData" value={initialValue} type={type} onChange={(e) => {
                             let ID = takeID(e);
                             modifierList(content.map(item => {
                                 if(item.id === ID){

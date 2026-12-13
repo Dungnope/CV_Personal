@@ -18,7 +18,7 @@ const FormHeader = ({content, changeGeneralInfor}) => {
                     <p>General information</p>
                     <ChevronUp style={collapseForm ? {transform: 'rotateZ(0)'} : {transform: 'rotateZ(180deg)'}} className="Form__collapse--icon" onClick={() => setCollapseForm(!collapseForm)}/>
                 </div>
-                {!collapseForm ?<section className="form--common Form__name">
+                {!collapseForm ? <section className="form--common Form__name">
                     <label htmlFor="firstName">
                         <span>First name</span>
                         <input value={content.firstName.data} type="text" id="firstName" onChange={e => changeGeneralInfor({...content, firstName: {...content.firstName, data: e.target.value}})}/>
@@ -61,7 +61,7 @@ const FormHeader = ({content, changeGeneralInfor}) => {
 const FormIdentical = ({item, modifierList, content, inputLabel}) => {
     const [editData, changeEditData] = useState(false);
     return(
-        <div onFocus={(e) => {changeEditData(true)}} className="Form__identical--info" tabIndex={-1} id={item.id} style={!editData ? {rowGap: "2px"}: null}>
+        <div className="Form__identical--info" tabIndex={-1} id={item.id} style={!editData ? {rowGap: "2px"}: null}>
             <div title="delete, edit, save data" className="icon__interact--box">
                 <Trash size={20} className="icon__interact" onClick={() => {
                     modifierList(content.filter(dataContent => dataContent.id !== item.id));
@@ -89,14 +89,11 @@ const FormIdentical = ({item, modifierList, content, inputLabel}) => {
 }
 
 const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
-    const handleSubmit = (e) => {
-        e.preventDefault();
-    }
 
     const [collapseForm, setCollapseForm] = useState(false);
     return(
         <>
-            <form onSubmit={(e) => handleSubmit(e)} className="Form Form__identical">
+            <form onSubmit={(e) => e.preventDefault()} className="Form Form__identical">
                 <div className="Form__collapse">
                     <p className="Form__identical--titleHeading">{titleSection}</p>
                     <ChevronUp style={collapseForm ? {transform: 'rotateZ(0)'} : {transform: 'rotateZ(180deg)'}} className="Form__collapse--icon" onClick={() => setCollapseForm(!collapseForm)}/>
@@ -128,4 +125,20 @@ const FormBody = ({titleSection, content, modifierList, inputLabel}) => {
     )
 }
 
-export {FormHeader, FormBody}
+const FormListData = ({titleSection, content, modifierList, inputLabel}) =>{
+    const [collapseForm, setCollapseForm] = useState(false);
+    return (
+            <form onSubmit={(e) => e.preventDefault()} className="Form Form__identical" tabIndex={-1} id={content[0].id}>
+                <div className="Form__collapse">
+                    <p className="Form__identical--titleHeading">{titleSection}</p>
+                    <ChevronUp style={collapseForm ? {transform: 'rotateZ(0)'} : {transform: 'rotateZ(180deg)'}} className="Form__collapse--icon" onClick={() => setCollapseForm(!collapseForm)}/>
+                </div>
+                {/* use child to add component inside component */}
+                    {!collapseForm ?
+                        <FormInput initialValue={content[0].highlights} type={"textList"} content={content} modifierList={modifierList}/> : null
+                    }
+                {/* <button className="Form__Btn--submit" type="submit">Submit data</button> */}
+            </form>
+    )
+}
+export {FormHeader, FormBody, FormListData}

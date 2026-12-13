@@ -1,10 +1,10 @@
 import { startTransition, useEffect, useState, ViewTransition } from 'react'
-import {FormHeader, FormBody} from './components/Form.jsx'
-import {PreviewCV} from './components/PreviewCV.jsx'
+import {FormHeader, FormBody, FormListData} from './components/Form.jsx'
+import {BodyPersonalInfoList, PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
 import { Download, DownloadCloud, Eraser, List, Moon, Sun } from 'lucide-react'
-import { HeaderPersonalInfo, BodyPersonalInfoForPrint } from './components/PreviewCV.jsx'
+import { HeaderPersonalInfo, BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/PreviewCV.jsx'
 
 function App() {
   // heading form
@@ -107,6 +107,10 @@ const [Education, modifierEducation] = useState([
         "id": "edu5a61f"
     }
 ]);
+const [Skills, modifierSkill] = useState([
+  {id: "312kjh12", highlights: ""}
+])
+
 const [darkMode, setViewMode] = useState(false);
 
 const [showFormContainer, setShowFormContainer] = useState(true);
@@ -143,7 +147,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         </span>
 
         <ViewTransition>
-          <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education}}/>
+          <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education, Skills}}/>
         </ViewTransition>
         { showFormContainer &&
           <ViewTransition enter="slide-in" exit="slide-out">
@@ -165,16 +169,26 @@ const [showFormContainer, setShowFormContainer] = useState(true);
                 modifierList={modifierEducation} 
                 inputLabel={["Institution", "Major", "Researches"]} //keep label in this order
               />
+
+              <FormListData
+                titleSection={"Skills"} 
+                content={Skills} 
+                modifierList={modifierSkill} 
+                inputLabel={"Skills list"} //keep label in this order
+              />
             </div>
           </ViewTransition>
         }
       </div>
+
+      {/* For print section only, don't touch if you don't know */}
       <div className="preview__CV--content--print">
         <HeaderPersonalInfo 
             generalInfo={generalInfor}
         />
         <BodyPersonalInfoForPrint datablock={workingExperience} previewTitle={"Working experiences"} />
         <BodyPersonalInfoForPrint datablock={Education} previewTitle={"Education"}/>
+        <BodyPersonalInfoListForPrint datablock={Skills} previewTitle={"Skills"}/>
       </div>
     </>
   )
