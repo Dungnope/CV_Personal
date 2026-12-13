@@ -4,7 +4,7 @@ import {PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
 import { Download, DownloadCloud, Eraser, List, Moon, Sun } from 'lucide-react'
-import { HeaderPersonalInfo, BodyPersonalInfo } from './components/PreviewCV.jsx'
+import { HeaderPersonalInfo, BodyPersonalInfoForPrint } from './components/PreviewCV.jsx'
 
 function App() {
   // heading form
@@ -173,8 +173,8 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         <HeaderPersonalInfo 
             generalInfo={generalInfor}
         />
-        <BodyPersonalInfo datablock={workingExperience} previewTitle={"Working experiences"} />
-        <BodyPersonalInfo datablock={Education} previewTitle={"Education"}/>
+        <BodyPersonalInfoForPrint datablock={workingExperience} previewTitle={"Working experiences"} />
+        <BodyPersonalInfoForPrint datablock={Education} previewTitle={"Education"}/>
       </div>
     </>
   )
