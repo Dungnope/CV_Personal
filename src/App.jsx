@@ -3,7 +3,7 @@ import {FormHeader, FormBody, FormListData} from './components/Form.jsx'
 import {BodyPersonalInfoList, PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
-import { Download, DownloadCloud, Eraser, List, Moon, Sun } from 'lucide-react'
+import { Download, DownloadCloud, Eraser, List, Moon, SaveCheckIcon, Sun } from 'lucide-react'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
 
@@ -117,6 +117,16 @@ const [Skills, modifierSkill] = useState([
 
 const [darkMode, setViewMode] = useState(false);
 
+const [allData, modifierData] = useState({
+  dataType: "DungNope",
+  header: generalInfor,
+  body: {
+    workingExperience: workingExperience, Education: Education, Skills: Skills
+  }
+})
+
+console.log(allData);
+
 const [showFormContainer, setShowFormContainer] = useState(true);
 
   return (
@@ -133,7 +143,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         </span>
 
         <span title='delete all data' className='Form__erase-all' onClick={() => {
-          modifierWorking([]); modifierEducation([]); changeGeneralInfor(
+          modifierWorking([]); modifierEducation([]); modifierSkill([{id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA", highlights: ""}]); changeGeneralInfor(
               {
                 firstName: { data: "", id: "11" },
                 lastName: { data: "", id: "22" },
@@ -144,6 +154,19 @@ const [showFormContainer, setShowFormContainer] = useState(true);
               }
             );
         }}> <Eraser />
+        </span>
+
+        <span onClick={(e) => modifierData(
+          {
+            header: generalInfor,
+              body: {
+                workingExperience: workingExperience, 
+                Education: Education, 
+                Skills: Skills
+              }
+          }
+        )} title='Save current Data' className='Form__saveCurrent'>
+          <SaveCheckIcon />
         </span>
 
         <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
