@@ -6,7 +6,9 @@ import { changeDataObj } from './utilities.jsx'
 import { Download, DownloadCloud, Eraser, List, Moon, SaveCheckIcon, Sun } from 'lucide-react'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
-
+import { ToastContainer, toast, Bounce } from 'react-toastify/unstyled'
+import { ToastMsg } from './components/ToastAnnounce.jsx'
+import 'react-toastify/dist/ReactToastify.css';
 function App() {
   // heading form
 
@@ -156,17 +158,20 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         }}> <Eraser />
         </span>
 
-        <span onClick={(e) => modifierData(
-          {
-            header: generalInfor,
-              body: {
-                workingExperience: workingExperience, 
-                Education: Education, 
-                Skills: Skills
-              }
-          }
-        )} title='Save current Data' className='Form__saveCurrent'>
+        <span onClick={(e) => {toast.success(<ToastMsg />)}} title='Save current Data' className='Form__saveCurrent'>
           <SaveCheckIcon />
+          <ToastContainer
+            position="top-left"
+            autoClose={800}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick={true}
+            rtl={false}
+            pauseOnFocusLoss
+            pauseOnHover
+            theme={darkMode ? 'dark' : 'light'}
+            transition={Bounce}
+          />
         </span>
 
         <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
