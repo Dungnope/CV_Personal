@@ -58,7 +58,7 @@
     transition: color 1.2s ease;
 
     
-    .Form__showhide, .Form__darklight, .Form__erase-all, .Form__downloadCV, .Form__saveCurrent{
+    .Form__showhide, .Form__darklight, .Form__erase-all, .Form__downloadCV, .Form__saveCurrent, .Form__DownloadData{
         z-index: 1;
         top: 10px;
         border-radius: 50%;
@@ -89,7 +89,7 @@
         }
     }
 
-    .Form__darklight, .Form__erase-all, .Form__downloadCV, .Form__saveCurrent{
+    .Form__darklight, .Form__erase-all, .Form__downloadCV, .Form__saveCurrent, .Form__DownloadData{
       top: 80px;
       & .lucide{
           top: 50%;
@@ -109,6 +109,39 @@
 
     .Form__saveCurrent{
       top: 290px;
+      &::after{
+        content: '';
+        background-color: transparent;
+        height: 50px;
+        width: 10px;
+        top: 0;
+        left: 50%;
+        position: absolute;
+      }
+
+      &:hover::after{
+        width: 60px;
+      }
+
+      &:hover .Form__DownloadData{
+        transform: translateX(80px);
+        display: block;
+        & .lucide{
+          display: block;
+        }
+      }
+    }
+
+    .Form__DownloadData{
+      top: 0;
+      left: 0;
+      z-index: -1;
+      position: absolute;
+      transform: translateX(0);
+      transition: transform 0.2s ease-in, display 0.2s ease-out;
+      & .lucide{
+        display: none;
+      }
     }
 
     .preview__CV__container{

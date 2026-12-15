@@ -3,7 +3,7 @@ import {FormHeader, FormBody, FormListData} from './components/Form.jsx'
 import {BodyPersonalInfoList, PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
 import { changeDataObj } from './utilities.jsx'
-import { Download, DownloadCloud, Eraser, List, Moon, SaveCheckIcon, Sun } from 'lucide-react'
+import { Download, DownloadCloud, Eraser, HardDriveDownload, List, Moon, SaveCheckIcon, Sun } from 'lucide-react'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
 import { ToastContainer, toast, Bounce } from 'react-toastify/unstyled'
@@ -20,7 +20,6 @@ const [generalInfor, changeGeneralInfor] = useState({
   address: { data: "New York, United States", id: "55" },
   description: { data: "Passionate software developer with experience in building interactive applications and user-friendly interfaces. Interested in game development, software engineering, and creating efficient solutions.", id: "66" }
 });
-
 
   // body form
 const [workingExperience, modifierWorking] = useState(
@@ -110,12 +109,14 @@ const [Education, modifierEducation] = useState([
         "id": "edu5a61f"
     }
 ]);
+
 const [Skills, modifierSkill] = useState([
   {
     id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA",
     highlights: "Proficient in C++ programming, including object-oriented design, modern language features, and efficient implementation of software components.\nStrong understanding of data structures, algorithms, memory management, and computational complexity for building optimized applications.\nExperienced in developing 2D games using SDL2, implementing game loops, rendering systems, collision detection, and real-time input handling.\nFamiliar with software architecture, modular programming, design patterns, and writing maintainable and reusable code.\nSkilled in debugging, profiling, identifying performance bottlenecks, and optimizing applications for memory efficiency and runtime performance.\nComfortable using Git and GitHub for version control, source code management, collaborative development, and project maintenance."
   }
 ])
+
 
 const [darkMode, setViewMode] = useState(false);
 
@@ -127,7 +128,8 @@ const [allData, modifierData] = useState({
   }
 })
 
-console.log(allData);
+const [dynamicData, updateDynamicData] = useState( JSON.stringify(allData));
+
 
 const [showFormContainer, setShowFormContainer] = useState(true);
 
@@ -158,9 +160,24 @@ const [showFormContainer, setShowFormContainer] = useState(true);
         }}> <Eraser />
         </span>
 
-        <span onClick={(e) => {toast.success(<ToastMsg />)}} title='Save current Data' className='Form__saveCurrent'>
+        <span onClick={(e) => {toast.success(<ToastMsg />);
+          modifierData({
+            ...allData,
+            header: generalInfor,
+            body: {
+              workingExperience: workingExperience, Education: Education, Skills: Skills
+            }
+          })
+        }} title='Save current Data' className='Form__saveCurrent'>
           <SaveCheckIcon />
-          <ToastContainer
+          
+          {/* for download current JSON saved data */}
+          <span onClick={(e) => {toast.success(<ToastMsg />, e.stopPropagation());
+            }} title='Download current data' className='Form__DownloadData'>
+            <HardDriveDownload size={20}/>
+          </span>
+        </span>
+        <ToastContainer
             position="top-left"
             autoClose={800}
             hideProgressBar={false}
@@ -171,8 +188,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
             pauseOnHover
             theme={darkMode ? 'dark' : 'light'}
             transition={Bounce}
-          />
-        </span>
+        />
 
         <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
           <DownloadCloud />
