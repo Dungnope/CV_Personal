@@ -1,7 +1,7 @@
 import { Fragment, useState,  } from "react";
 import '../styels/Form.css'
 import { changeData } from "../utilities";
-import { FormInput } from "./Form_utilities/FormInput";
+import { FormInput } from "./FormInput";
 import {ChevronUp, Edit, Save, SaveCheck, Trash } from "lucide-react";
 
 const FormHeader = ({content, changeGeneralInfor}) => {

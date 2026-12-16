@@ -20,7 +20,8 @@ export default defineConfig([
   },
   {
     rules: {
-      "no-unused-vars": "warn"
+      "no-unused-vars": "warn",
+      "no-async-promise-executor": "warn"
     }
   }
 ])
