@@ -10,16 +10,15 @@ import { ToastContainer, toast, Bounce } from 'react-toastify/unstyled'
 import { CloseToastButton, ToastMsg, ToastMsgDownload, ToastMsgUpload, ToastMsgUploadComplete, ToastMsgUploadFailed } from './components/ToastAnnounce.jsx'
 import 'react-toastify/dist/ReactToastify.css';
 import {Download_Data, Upload_Data, UploadSuccess } from './components/Download_Upload.jsx'
-import {SaveLocalStorage} from './components/SaveLocalStorage.jsx'
 function App() {
   // heading form
 
 const [generalInfor, changeGeneralInfor] = useState({
-  firstName: { data: "Alexander", id: "11" },
-  lastName: { data: "Morgan", id: "22" },
-  email: { data: "alexander.morgan@gmail.com", id: "33" },
+  firstName: { data: "Firstname", id: "11" },
+  lastName: { data: "Lastname", id: "22" },
+  email: { data: "someone.doe@gmail.com", id: "33" },
   phone: { data: "+1 202 555 0147", id: "44" },
-  address: { data: "New York, United States", id: "55" },
+  address: { data: "Your address", id: "55" },
   description: { data: "Passionate software developer with experience in building interactive applications and user-friendly interfaces. Interested in game development, software engineering, and creating efficient solutions.", id: "66" }
 });
 
@@ -46,26 +45,7 @@ const [workingExperience, modifierWorking] = useState(
         "highlights": "Programmed player movement and enemy behavior for a platform game\nCreated level progression, scoring, and health management systems\nIntegrated sprite animations and keyboard-based controls",
         "id": "1a5a9536b6"
     },
-    {
-        "title": "Game Engine Programmer",
-        "institution": "PixelForge Studio",
-        "date": {
-            "from": "2024-03-01",
-            "to": "2024-10-31"
-        },
-        "highlights": "Built a tile map system for loading and rendering game levels\nImplemented entity management using linked lists and dynamic memory\nDeveloped resource loading tools for textures, fonts, and sound effects",
-        "id": "2034lk23"
-    },
-    {
-        "title": "Independent Game Developer",
-        "institution": "Freelance",
-        "date": {
-            "from": "2024-11-01",
-            "to": "2025-04-22"
-        },
-        "highlights": "Created a complete arcade-style game from concept to release\nDesigned enemy patterns, difficulty progression, and reward mechanics\nHandled playtesting, bug fixing, and final game builds",
-        "id": "324sfd"
-    }
+
   ]
 
 );
@@ -80,26 +60,7 @@ const [Education, modifierEducation] = useState([
         "highlights": "Studied programming fundamentals, computer architecture, and operating systems\nCompleted coursework in data structures and algorithms\nGraduated with a focus on software engineering",
         "id": "edu8f21a"
     },
-    {
-        "title": "Advanced C++ Programming",
-        "institution": "CodeAcademy Institute",
-        "date": {
-            "from": "2023-07-01",
-            "to": "2023-12-15"
-        },
-        "highlights": "Learned modern C++ features and object-oriented programming\nPracticed memory management, templates, and standard library usage\nCompleted practical programming assignments and projects",
-        "id": "edu3b92c"
-    },
-    {
-        "title": "2D Game Development",
-        "institution": "Digital Arts & Technology Center",
-        "date": {
-            "from": "2024-01-10",
-            "to": "2024-06-20"
-        },
-        "highlights": "Explored game design principles and gameplay architecture\nLearned sprite animation, collision detection, and game physics\nDeveloped a small 2D game as a final course project",
-        "id": "edu7d45e"
-    },
+
     {
         "title": "Computer Systems and Architecture",
         "institution": "Open Learning Academy",
@@ -115,13 +76,13 @@ const [Education, modifierEducation] = useState([
 const [Skills, modifierSkill] = useState([
   {
     id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA",
-    highlights: "Proficient in C++ programming, including object-oriented design, modern language features, and efficient implementation of software components.\nStrong understanding of data structures, algorithms, memory management, and computational complexity for building optimized applications.\nExperienced in developing 2D games using SDL2, implementing game loops, rendering systems, collision detection, and real-time input handling.\nFamiliar with software architecture, modular programming, design patterns, and writing maintainable and reusable code.\nSkilled in debugging, profiling, identifying performance bottlenecks, and optimizing applications for memory efficiency and runtime performance.\nComfortable using Git and GitHub for version control, source code management, collaborative development, and project maintenance."
+    highlights: "Proficient in C++ programming, including object-oriented design, modern language features, and efficient implementation of software components.\nExperienced in developing 2D games using SDL2, implementing game loops, rendering systems, collision detection, and real-time input handling.\nFamiliar with software architecture, modular programming, design patterns, and writing maintainable and reusable code.\nSkilled in debugging, profiling, identifying performance bottlenecks, and optimizing applications for memory efficiency and runtime performance.\nComfortable using Git and GitHub for version control, source code management, collaborative development, and project maintenance."
   }
 ])
 
 const [darkMode, setViewMode] = useState(false);
 
-const [allData, modifierData] = useState({
+const [mergeData, modifierData] = useState({
   dataType: "DungNope",
   header: generalInfor,
   body: {
@@ -129,95 +90,121 @@ const [allData, modifierData] = useState({
   }
 })
 
-//update data when upload file or local storage contain them
-console.log(allData);
 
 const [showFormContainer, setShowFormContainer] = useState(true);
 
   return (
     <>
       <div className={darkMode ? "main__container dark-theme" : "main__container"}>
-        <span title='Show or hide form container' className='Form__showhide' onClick={() => {
-          startTransition(() => setShowFormContainer(!showFormContainer));
-        }}> <List size={26}/>
-        </span>
-
-        <span title='change dark and light mode' className='Form__darklight' onClick={() => {
-          setViewMode(!darkMode);
-        }}> {darkMode ? <Moon /> : <Sun />}
-        </span>
-
-        <span title='delete all data' className='Form__erase-all' onClick={() => {
-          modifierWorking([]); modifierEducation([]); modifierSkill([{id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA", highlights: ""}]); changeGeneralInfor(
-              {
-                firstName: { data: "", id: "11" },
-                lastName: { data: "", id: "22" },
-                email: { data: "", id: "33" },
-                phone: { data: "", id: "44" },
-                address: { data: "", id: "55" },
-                description: { data: "", id: "66" }
-              }
-            );
-          }}> <Eraser />
-        </span>
-
-        <span onClick={(e) => {toast.success(<ToastMsg />);
-          modifierData({
-            ...allData,
-            header: generalInfor,
-            body: {
-              workingExperience: workingExperience, Education: Education, Skills: Skills
-            }
-          }); SaveLocalStorage(allData);
-        }} title='Save current Data' className='Form__saveCurrent'>
-          <SaveCheckIcon />
-          
-          {/* for download current JSON saved data */}
-          <span onClick={(e) => {Download_Data(allData, "cvData"), e.stopPropagation();
-            }} title='Download current data' className='Form__DownloadData'>
-            <Download size={20}/>
+        {/* ultilities buttons */}
+        <div className='ultilities__function'>
+          <span title='Show or hide form container' className='Form__showhide' onClick={() => {
+            startTransition(() => setShowFormContainer(!showFormContainer));
+          }}> <List size={26}/>
           </span>
 
-          {/* upload data button */}
-          <span onClick={(e) => {e.stopPropagation(); e.currentTarget.lastElementChild.click();
-            }} title='Upload your cv data' className='Form__UploadData'>
-            <Upload size={20}/>
-            <input onChange={(e) => 
-              {toast.info(<ToastMsgUpload />); Upload_Data(e.currentTarget.files[0])
-                .then((data) => 
-                  {UploadSuccess(data, modifierData) ? toast.success(<ToastMsgUploadComplete />, {
-                    className: "successUpload",}) && modifierData(data) : toast.error('CV format or structure not right', {
-                    className: "failedUpload", style: {
-                      color: "var(--white-color)"}
+          <span title='change dark and light mode' className='Form__darklight' onClick={() => {
+            setViewMode(!darkMode);
+          }}> {darkMode ? <Moon /> : <Sun />}
+          </span>
+
+          <span title='delete all data' className='Form__erase-all' onClick={() => {
+            modifierWorking([]); modifierEducation([]); modifierSkill([{id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA", highlights: ""}]); changeGeneralInfor(
+                {
+                  firstName: { data: "", id: "11" },
+                  lastName: { data: "", id: "22" },
+                  email: { data: "", id: "33" },
+                  phone: { data: "", id: "44" },
+                  address: { data: "", id: "55" },
+                  description: { data: "", id: "66" }
+                }
+              );
+            }}> <Eraser />
+          </span>
+
+          {/* save data */}
+          <span onClick={(e) => {
+            modifierData({
+              ...mergeData,
+              header: generalInfor,
+              body: {
+                workingExperience: workingExperience, Education: Education, Skills: Skills
+              }
+            });
+            toast.success(<ToastMsg />);
+          }} title='Save current Data' className='Form__saveCurrent'>
+            <SaveCheckIcon />
+
+            {/* for download current JSON saved data, save allData before download */}
+            <span onClick={async (e) => {
+              modifierData({
+                ...mergeData,
+                header: generalInfor,
+                body: {
+                  workingExperience: workingExperience, Education: Education, Skills: Skills
+                }
+              });
+              Download_Data(mergeData, "cvData"), e.stopPropagation();
+              }} title='Download current data' className='Form__DownloadData'>
+              <Download size={20}/>
+              <div className='Form__DownloadData_beforeDownload'>
+                <span>Remember save current data before download</span>
+              </div>
+            </span>
+
+            {/* upload data button */}
+            <span onClick={(e) => {e.stopPropagation(); e.currentTarget.lastElementChild.click();
+              }} title='Upload your cv data' className='Form__UploadData'>
+              <Upload size={20}/>
+              <input onChange={(e) => 
+                {toast.info(<ToastMsgUpload />); Upload_Data(e.currentTarget.files[0])
+                  .then((data) => 
+                    {
+                      if(UploadSuccess(data, modifierData)){
+                        toast.success(<ToastMsgUploadComplete />, {
+                        className: "successUpload",});
+                        modifierData(data);
+                        changeGeneralInfor(data.header);
+                        modifierWorking(data.body.workingExperience);
+                        modifierEducation(data.body.Education);
+                        modifierSkill(data.body.Skills);
+                      }  
+                      else {
+                        toast.error('CV format or structure not right', {
+                          className: "failedUpload", style: {
+                          color: "var(--white-color)"}
+                          })
+                      }
+                    })
+                  .catch((error) => {toast.error(<ToastMsgUploadFailed />, {
+                    className: "failedUpload"
                     })
                   })
-                .catch((error) => {toast.error(<ToastMsgUploadFailed />, {
-                  className: "failedUpload"
-                })})}
-            } 
-            type="file" id='Form_UploadFile' className='Form_UploadBtn'/>
-            
+                }
+              } 
+              type="file" id='Form_UploadFile' className='Form_UploadBtn'/>
+
+            </span>
+
           </span>
-
-        </span>
-        <ToastContainer
-            position="top-left"
-            autoClose={1000}
-            hideProgressBar={false}
-            newestOnTop={false}
-            closeOnClick={true}
-            closeButton={CloseToastButton}
-            rtl={false}
-            pauseOnFocusLoss
-            pauseOnHover
-            theme={darkMode ? 'dark' : 'light'}
-            transition={Bounce}
-        />
-
-        <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
-          <DownloadCloud />
-        </span>
-
+          <ToastContainer
+              position="top-left"
+              autoClose={1500}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick={true}
+              closeButton={CloseToastButton}
+              rtl={false}
+              pauseOnFocusLoss
+              pauseOnHover
+              theme={darkMode ? 'dark' : 'light'}
+              transition={Bounce}
+          />
+          <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
+            <DownloadCloud />
+          </span>
+        </div>
+        
         <ViewTransition>
           <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education, Skills}}/>
         </ViewTransition>

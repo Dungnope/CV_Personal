@@ -29,7 +29,7 @@ const Upload_Data = (data) => {
     //wait data upload
     return new Promise(async(resolve, reject) => {
         let response = await new Promise( (resolve) => {
-            setTimeout(() =>  resolve(data.text()), 2000);
+            setTimeout(() =>  resolve(data.text()), 1500);
         });
         
         let dataBlock;
