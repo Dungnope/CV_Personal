@@ -1,5 +1,3 @@
-import { toast, ToastContainer, Bounce } from "react-toastify";
-import { ToastMsgDownload } from "./ToastAnnounce";
 
 const Download_Data = (data, fileName) => {
 

@@ -1,13 +1,12 @@
-import { startTransition, useEffect, useState, ViewTransition } from 'react'
+import { startTransition, useState, ViewTransition } from 'react'
 import {FormHeader, FormBody, FormListData} from './components/Form.jsx'
-import {BodyPersonalInfoList, PreviewCV} from './components/PreviewCV.jsx'
+import {PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
-import { changeDataObj } from './utilities.jsx'
-import { Download, DownloadCloud, Eraser, HardDriveDownload, List, Moon, SaveCheckIcon, Sun, Upload } from 'lucide-react'
+import { Download, DownloadCloud, Eraser, List, Moon, SaveCheckIcon, Sun, Upload } from 'lucide-react'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
 import { ToastContainer, toast, Bounce } from 'react-toastify/unstyled'
-import { CloseToastButton, ToastMsg, ToastMsgDownload, ToastMsgUpload, ToastMsgUploadComplete, ToastMsgUploadFailed } from './components/ToastAnnounce.jsx'
+import { CloseToastButton, ToastMsg, ToastMsgUpload, ToastMsgUploadComplete, ToastMsgUploadFailed } from './components/ToastAnnounce.jsx'
 import 'react-toastify/dist/ReactToastify.css';
 import {Download_Data, Upload_Data, UploadSuccess } from './components/Download_Upload.jsx'
 function App() {
@@ -123,7 +122,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
           </span>
 
           {/* save data */}
-          <span onClick={(e) => {
+          <span onClick={() => {
             modifierData({
               ...mergeData,
               header: generalInfor,
@@ -176,7 +175,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
                           })
                       }
                     })
-                  .catch((error) => {toast.error(<ToastMsgUploadFailed />, {
+                  .catch(() => {toast.error(<ToastMsgUploadFailed />, {
                     className: "failedUpload"
                     })
                   })
