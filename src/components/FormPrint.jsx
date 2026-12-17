@@ -61,6 +61,7 @@ const BodyPersonalInfoListForPrint = ({datablock, previewTitle}) => {
                     datablock.map(data => {
                         return (
                             <Fragment key={data.id}>
+                            <div>
                                 <div className="delete__underline" href={"#"+data.id}>
                                     <div>
                                         <ul className="preview__CV_body--experience_list">
@@ -74,6 +75,7 @@ const BodyPersonalInfoListForPrint = ({datablock, previewTitle}) => {
                                         </ul>
                                     </div>
                                 </div>
+                            </div>
                             </Fragment>
                         )
                     })

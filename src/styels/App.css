@@ -245,8 +245,21 @@
   }
 
   /* avoid break a section to next page, must go both section */
-  .preview__CV--content--print .preview__CV_body--content > div div{
+  /* .preview__CV--content--print .preview__CV_body--content > div div{
     break-inside: avoid;
     page-break-inside: avoid;
+  } */
+
+  .preview__CV_body .preview__CV_body--title {
+    break-after: avoid-page;
   }
+
+  .preview__CV_body--content > div {
+    break-before: avoid;
+  }
+
+  .preview__CV_body--content > .preview__CV_body--experience_list li {
+    break-inside: avoid;
+  }
+
 }
