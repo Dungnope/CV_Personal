@@ -137,10 +137,11 @@ const [showFormContainer, setShowFormContainer] = useState(true);
 
           <ToastContainer
           position="top-left"
-          autoClose={1500}
+          autoClose={1000}
           hideProgressBar={false}
           newestOnTop={false}
           closeOnClick={false}
+          closeButton={CloseToastButton}
           rtl={false}
           pauseOnFocusLoss
           draggable
