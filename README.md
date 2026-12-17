@@ -1,19 +1,41 @@
-# React + Vite
+# CV Personal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal CV builder that allows users to create, customize, preview, and export professional resumes in PDF format.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Personal Information** – Add and edit personal details and descriptions.
+- **Work Experience** – Manage work experience and highlight achievements.
+- **Education** – Add educational background.
+- **Skills** – Showcase relevant skills and abilities.
+- **Live Preview** – Preview your CV while editing.
+- **JSON Export** –  Download CVs raw data in JSON format.
+- **Print PDF** – Print custom paper size as you wish
+- **Print Layout** – Optimized A4 page layout for printing.
+- **Ultilities button** – Show/Hide form input, dark/light mode, save current data, download/upload CV data
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React 19
+- Vite
+- JavaScript
+- CSS
+- React Toastify
+- Lucide React
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Getting Started
 
-## Expanding the ESLint configuration
+```bash
+git clone https://github.com/Dungnope/CV_Personal.git
+cd CV_Personal
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Build
+
+```bash
+npm run build
+```
+
+**License:** MIT
