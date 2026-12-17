@@ -94,7 +94,6 @@ const [showFormContainer, setShowFormContainer] = useState(true);
     <>
       <div className={darkMode ? "main__container dark-theme" : "main__container"}>
         {/* ultilities buttons */}
-        
         <CvButtonBox isDarkMode={darkMode}>
           <CvShowHideForm setShowFormContainer={setShowFormContainer} showFormContainer={showFormContainer} />
           <CvDarkLightMode setViewMode={setViewMode} isDarkMode={darkMode} />
