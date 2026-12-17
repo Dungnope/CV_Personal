@@ -149,6 +149,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
           theme={darkMode ? 'dark' : 'light'}
           transition={Bounce}
           />
+          
         <ViewTransition>
           <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education, Skills}}/>
         </ViewTransition>
