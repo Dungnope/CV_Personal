@@ -2,14 +2,13 @@ import { startTransition, useEffect, useState, ViewTransition } from 'react'
 import {FormHeader, FormBody, FormListData} from './components/Form.jsx'
 import {BodyPersonalInfoList, PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
-import { changeDataObj } from './utilities.jsx'
-import { Download, DownloadCloud, Eraser, HardDriveDownload, List, Moon, SaveCheckIcon, Sun, Upload } from 'lucide-react'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
-import { ToastContainer, toast, Bounce } from 'react-toastify/unstyled'
-import { CloseToastButton, ToastMsg, ToastMsgDownload, ToastMsgUpload, ToastMsgUploadComplete, ToastMsgUploadFailed } from './components/ToastAnnounce.jsx'
 import 'react-toastify/dist/ReactToastify.css';
-import {Download_Data, Upload_Data, UploadSuccess } from './components/Download_Upload.jsx'
+import { CvButtontest, CvDarkLightMode, CvDeleteAllDataButton, CvDownloadButton, CvDownloadRawButton, CvSaveDataButton, CvShowHideForm, CvUploadButton } from './components/CV_ulilities.jsx'
+import { Bounce } from 'react-toastify'
+import { CloseToastButton } from './components/ToastAnnounce.jsx'
+import { ToastContainer } from 'react-toastify/unstyled'
 function App() {
   // heading form
 
@@ -90,120 +89,52 @@ const [mergeData, modifierData] = useState({
   }
 })
 
-
 const [showFormContainer, setShowFormContainer] = useState(true);
 
   return (
     <>
       <div className={darkMode ? "main__container dark-theme" : "main__container"}>
         {/* ultilities buttons */}
-        <div className='ultilities__function'>
-          <span title='Show or hide form container' className='Form__showhide' onClick={() => {
-            startTransition(() => setShowFormContainer(!showFormContainer));
-          }}> <List size={26}/>
-          </span>
-
-          <span title='change dark and light mode' className='Form__darklight' onClick={() => {
-            setViewMode(!darkMode);
-          }}> {darkMode ? <Moon /> : <Sun />}
-          </span>
-
-          <span title='delete all data' className='Form__erase-all' onClick={() => {
-            modifierWorking([]); modifierEducation([]); modifierSkill([{id: "DONT_TOUCH_THIS_CONFIDENTIAL_DATA", highlights: ""}]); changeGeneralInfor(
-                {
-                  firstName: { data: "", id: "11" },
-                  lastName: { data: "", id: "22" },
-                  email: { data: "", id: "33" },
-                  phone: { data: "", id: "44" },
-                  address: { data: "", id: "55" },
-                  description: { data: "", id: "66" }
-                }
-              );
-            }}> <Eraser />
-          </span>
-
-          {/* save data */}
-          <span onClick={(e) => {
-            modifierData({
-              ...mergeData,
-              header: generalInfor,
-              body: {
-                workingExperience: workingExperience, Education: Education, Skills: Skills
-              }
-            });
-            toast.success(<ToastMsg />);
-          }} title='Save current Data' className='Form__saveCurrent'>
-            <SaveCheckIcon />
-
-            {/* for download current JSON saved data, save allData before download */}
-            <span onClick={async (e) => {
-              modifierData({
-                ...mergeData,
-                header: generalInfor,
-                body: {
-                  workingExperience: workingExperience, Education: Education, Skills: Skills
-                }
-              });
-              Download_Data(mergeData, "cvData"), e.stopPropagation();
-              }} title='Download current data' className='Form__DownloadData'>
-              <Download size={20}/>
-              <div className='Form__DownloadData_beforeDownload'>
-                <span>Remember save current data before download</span>
-              </div>
-            </span>
-
-            {/* upload data button */}
-            <span onClick={(e) => {e.stopPropagation(); e.currentTarget.lastElementChild.click();
-              }} title='Upload your cv data' className='Form__UploadData'>
-              <Upload size={20}/>
-              <input onChange={(e) => 
-                {toast.info(<ToastMsgUpload />); Upload_Data(e.currentTarget.files[0])
-                  .then((data) => 
-                    {
-                      if(UploadSuccess(data, modifierData)){
-                        toast.success(<ToastMsgUploadComplete />, {
-                        className: "successUpload",});
-                        modifierData(data);
-                        changeGeneralInfor(data.header);
-                        modifierWorking(data.body.workingExperience);
-                        modifierEducation(data.body.Education);
-                        modifierSkill(data.body.Skills);
-                      }  
-                      else {
-                        toast.error('CV format or structure not right', {
-                          className: "failedUpload", style: {
-                          color: "var(--white-color)"}
-                          })
-                      }
-                    })
-                  .catch((error) => {toast.error(<ToastMsgUploadFailed />, {
-                    className: "failedUpload"
-                    })
-                  })
-                }
-              } 
-              type="file" id='Form_UploadFile' className='Form_UploadBtn'/>
-
-            </span>
-
-          </span>
-          <ToastContainer
-              position="top-left"
-              autoClose={1500}
-              hideProgressBar={false}
-              newestOnTop={false}
-              closeOnClick={true}
-              closeButton={CloseToastButton}
-              rtl={false}
-              pauseOnFocusLoss
-              pauseOnHover
-              theme={darkMode ? 'dark' : 'light'}
-              transition={Bounce}
+        
+        <CvButtontest isDarkMode={darkMode}>
+          <CvShowHideForm setShowFormContainer={setShowFormContainer} showFormContainer={showFormContainer} />
+          <CvDarkLightMode setViewMode={setViewMode} isDarkMode={darkMode} />
+          <CvDeleteAllDataButton
+            modifierWorking={modifierWorking} 
+            modifierEducation={modifierEducation}
+            modifierSkill={modifierSkill}
+            changeGeneralInfor={changeGeneralInfor}
           />
-          <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
-            <DownloadCloud />
-          </span>
-        </div>
+          <CvSaveDataButton 
+            workingExperience={workingExperience}
+            modifierData={modifierData}
+            generalInfor={generalInfor}
+            Education={Education}
+            Skills={Skills}
+            mergeData={mergeData}
+          >
+            <CvDownloadRawButton 
+               workingExperience={workingExperience}
+              modifierData={modifierData}
+              generalInfor={generalInfor}
+              Education={Education}
+              Skills={Skills}
+              mergeData={mergeData}
+            />
+
+            <CvUploadButton 
+              modifierData={modifierData}
+              modifierEducation={modifierEducation}
+              modifierSkill={modifierSkill}
+              modifierWorking={modifierWorking}
+              changeGeneralInfor={changeGeneralInfor}
+            />
+          </CvSaveDataButton>
+
+          <CvDownloadButton />
+
+        </CvButtontest>
+
         
         <ViewTransition>
           <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education, Skills}}/>

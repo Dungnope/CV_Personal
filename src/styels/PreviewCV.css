@@ -57,9 +57,9 @@
         color: var(--text-color);
         margin: 0 auto;
         padding: 2.54cm;
-        max-width: 21cm;
-        min-width: 21cm;
-        aspect-ratio: 210/297;
+        max-width: 794px;
+        width: 794px;
+        min-height: 1123px;
         background-color: var(--background-color);
         box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px 1px, rgba(0, 0, 0, 0.3) 0px 1px 3px 2px;
 
@@ -171,9 +171,10 @@
 .preview__CV--content--print{
         color: var(--text-color);
         margin: 0 auto;
-        max-width: 21cm;
-        min-width: 21cm;
-        aspect-ratio: 210/297;
+        max-width: 794px;
+        width: 794px;
+        padding: 2.54cm;
+        min-height: 1123px;
         background-color: var(--background-color);
         box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px 1px, rgba(0, 0, 0, 0.3) 0px 1px 3px 2px;
         display: none;
