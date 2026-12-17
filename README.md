@@ -14,6 +14,11 @@ A personal CV builder that allows users to create, customize, preview, and expor
 - **Print Layout** – Optimized A4 page layout for printing.
 - **Ultilities button** – Show/Hide form input, dark/light mode, save current data, download/upload CV data
 
+## Preview images
+![alt text](./public/form.png)
+
+![alt text](./public/preview_buttonFn.png)
+
 ## Tech Stack
 
 - React 19
