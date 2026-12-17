@@ -3,25 +3,11 @@ import { Children, startTransition } from "react";
 import { Bounce, toast } from "react-toastify";
 import { CloseToastButton, ToastMsg, ToastMsgUpload, ToastMsgUploadComplete, ToastMsgUploadFailed } from "./ToastAnnounce";
 import { Download_Data, Upload_Data, UploadSuccess } from "./Download_Upload";
-import { ToastContainer } from "react-toastify/unstyled";
 import '../styels/CV_ultilities.css'
-const CvButtontest = ({isDarkMode, children}) => {
+const CvButtonBox = ({isDarkMode, children}) => {
     return(
     <div className='ultilities__function'>
         {children}
-        <ToastContainer
-            position="top-left"
-            autoClose={1500}
-            hideProgressBar={false}
-            newestOnTop={false}
-            closeOnClick={true}
-            closeButton={CloseToastButton}
-            rtl={false}
-            pauseOnFocusLoss
-            pauseOnHover
-            theme={isDarkMode ? 'dark' : 'light'}
-            transition={Bounce}
-        />
     </div>
     )
 }
@@ -147,4 +133,4 @@ const CvDownloadButton = ({props}) => {
     )
 }
 
-export {CvButtontest, CvShowHideForm, CvDarkLightMode, CvDeleteAllDataButton, CvSaveDataButton, CvDownloadRawButton, CvUploadButton, CvDownloadButton}
+export {CvButtonBox, CvShowHideForm, CvDarkLightMode, CvDeleteAllDataButton, CvSaveDataButton, CvDownloadRawButton, CvUploadButton, CvDownloadButton}

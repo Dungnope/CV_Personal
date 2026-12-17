@@ -177,7 +177,7 @@
         min-height: 1123px;
         background-color: var(--background-color);
         box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px 1px, rgba(0, 0, 0, 0.3) 0px 1px 3px 2px;
-        display: block;
+        display: none;
     }
 
     .preview__CV_header{

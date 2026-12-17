@@ -5,10 +5,9 @@ import './styels/App.css'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
 import 'react-toastify/dist/ReactToastify.css';
-import { CvButtontest, CvDarkLightMode, CvDeleteAllDataButton, CvDownloadButton, CvDownloadRawButton, CvSaveDataButton, CvShowHideForm, CvUploadButton } from './components/CV_ulilities.jsx'
-import { Bounce } from 'react-toastify'
+import { CvButtonBox, CvDarkLightMode, CvDeleteAllDataButton, CvDownloadButton, CvDownloadRawButton, CvSaveDataButton, CvShowHideForm, CvUploadButton } from './components/CV_ulilities.jsx'
+import { Bounce, toast, ToastContainer } from 'react-toastify'
 import { CloseToastButton } from './components/ToastAnnounce.jsx'
-import { ToastContainer } from 'react-toastify/unstyled'
 function App() {
   // heading form
 
@@ -95,8 +94,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
     <>
       <div className={darkMode ? "main__container dark-theme" : "main__container"}>
         {/* ultilities buttons */}
-        
-        <CvButtontest isDarkMode={darkMode}>
+        <CvButtonBox isDarkMode={darkMode}>
           <CvShowHideForm setShowFormContainer={setShowFormContainer} showFormContainer={showFormContainer} />
           <CvDarkLightMode setViewMode={setViewMode} isDarkMode={darkMode} />
           <CvDeleteAllDataButton
@@ -105,6 +103,9 @@ const [showFormContainer, setShowFormContainer] = useState(true);
             modifierSkill={modifierSkill}
             changeGeneralInfor={changeGeneralInfor}
           />
+
+          <CvDownloadButton />
+
           <CvSaveDataButton 
             workingExperience={workingExperience}
             modifierData={modifierData}
@@ -112,6 +113,7 @@ const [showFormContainer, setShowFormContainer] = useState(true);
             Education={Education}
             Skills={Skills}
             mergeData={mergeData}
+            isDarkMode={darkMode}
           >
             <CvDownloadRawButton 
                workingExperience={workingExperience}
@@ -131,11 +133,21 @@ const [showFormContainer, setShowFormContainer] = useState(true);
             />
           </CvSaveDataButton>
 
-          <CvDownloadButton />
+        </CvButtonBox>
 
-        </CvButtontest>
-
-        
+          <ToastContainer
+          position="top-left"
+          autoClose={1500}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick={false}
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme={darkMode ? 'dark' : 'light'}
+          transition={Bounce}
+          />
         <ViewTransition>
           <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education, Skills}}/>
         </ViewTransition>

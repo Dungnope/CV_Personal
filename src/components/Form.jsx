@@ -8,7 +8,6 @@ const FormHeader = ({content, changeGeneralInfor}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
     }
-
     const [collapseForm, setCollapseForm] = useState(true);
 
     return(
