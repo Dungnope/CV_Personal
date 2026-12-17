@@ -2,13 +2,21 @@ import { startTransition, useState, ViewTransition } from 'react'
 import {FormHeader, FormBody, FormListData} from './components/Form.jsx'
 import {PreviewCV} from './components/PreviewCV.jsx'
 import './styels/App.css'
+<<<<<<< HEAD
 import { Download, DownloadCloud, Eraser, List, Moon, SaveCheckIcon, Sun, Upload } from 'lucide-react'
 import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
 import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
 import { ToastContainer, toast, Bounce } from 'react-toastify/unstyled'
 import { CloseToastButton, ToastMsg, ToastMsgUpload, ToastMsgUploadComplete, ToastMsgUploadFailed } from './components/ToastAnnounce.jsx'
+=======
+import { HeaderPersonalInfo} from './components/PreviewCV.jsx'
+import { BodyPersonalInfoForPrint, BodyPersonalInfoListForPrint } from './components/FormPrint.jsx'
+>>>>>>> mvp_version
 import 'react-toastify/dist/ReactToastify.css';
-import {Download_Data, Upload_Data, UploadSuccess } from './components/Download_Upload.jsx'
+import { CvButtontest, CvDarkLightMode, CvDeleteAllDataButton, CvDownloadButton, CvDownloadRawButton, CvSaveDataButton, CvShowHideForm, CvUploadButton } from './components/CV_ulilities.jsx'
+import { Bounce } from 'react-toastify'
+import { CloseToastButton } from './components/ToastAnnounce.jsx'
+import { ToastContainer } from 'react-toastify/unstyled'
 function App() {
   // heading form
 
@@ -89,13 +97,13 @@ const [mergeData, modifierData] = useState({
   }
 })
 
-
 const [showFormContainer, setShowFormContainer] = useState(true);
 
   return (
     <>
       <div className={darkMode ? "main__container dark-theme" : "main__container"}>
         {/* ultilities buttons */}
+<<<<<<< HEAD
         <div className='ultilities__function'>
           <span title='Show or hide form container' className='Form__showhide' onClick={() => {
             startTransition(() => setShowFormContainer(!showFormContainer));
@@ -198,11 +206,48 @@ const [showFormContainer, setShowFormContainer] = useState(true);
               pauseOnHover
               theme={darkMode ? 'dark' : 'light'}
               transition={Bounce}
+=======
+        
+        <CvButtontest isDarkMode={darkMode}>
+          <CvShowHideForm setShowFormContainer={setShowFormContainer} showFormContainer={showFormContainer} />
+          <CvDarkLightMode setViewMode={setViewMode} isDarkMode={darkMode} />
+          <CvDeleteAllDataButton
+            modifierWorking={modifierWorking} 
+            modifierEducation={modifierEducation}
+            modifierSkill={modifierSkill}
+            changeGeneralInfor={changeGeneralInfor}
+>>>>>>> mvp_version
           />
-          <span onClick={() => window.print()} title='Open and download PDF format' className='Form__downloadCV'>
-            <DownloadCloud />
-          </span>
-        </div>
+          <CvSaveDataButton 
+            workingExperience={workingExperience}
+            modifierData={modifierData}
+            generalInfor={generalInfor}
+            Education={Education}
+            Skills={Skills}
+            mergeData={mergeData}
+          >
+            <CvDownloadRawButton 
+               workingExperience={workingExperience}
+              modifierData={modifierData}
+              generalInfor={generalInfor}
+              Education={Education}
+              Skills={Skills}
+              mergeData={mergeData}
+            />
+
+            <CvUploadButton 
+              modifierData={modifierData}
+              modifierEducation={modifierEducation}
+              modifierSkill={modifierSkill}
+              modifierWorking={modifierWorking}
+              changeGeneralInfor={changeGeneralInfor}
+            />
+          </CvSaveDataButton>
+
+          <CvDownloadButton />
+
+        </CvButtontest>
+
         
         <ViewTransition>
           <PreviewCV headerSection={generalInfor} bodySection = {{workingExperience, Education, Skills}}/>
